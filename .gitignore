@@ -1,0 +1,9 @@
+node_modules/
+.env
+var/
+public/uploads/gallery/*
+!public/uploads/gallery/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+.DS_Store

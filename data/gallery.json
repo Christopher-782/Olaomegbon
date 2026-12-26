@@ -1,0 +1,41 @@
+[
+  {
+    "id": "october-libra-exterior",
+    "title": "Exterior View",
+    "projectName": "Featured Building Project",
+    "projectLocation": "",
+    "category": "exterior",
+    "imageUrl": "/assets/gallery/october-libra-exterior.webp",
+    "description": "Completed exterior view of the building project.",
+    "featured": false,
+    "order": 10,
+    "createdAt": "2026-09-23T00:00:00.000Z",
+    "updatedAt": "2026-09-23T00:00:00.000Z"
+  },
+  {
+    "id": "october-libra-compound",
+    "title": "Compound View",
+    "projectName": "Featured Building Project",
+    "projectLocation": "",
+    "category": "exterior",
+    "imageUrl": "/assets/gallery/october-libra-compound.webp",
+    "description": "A wider view showing the building and surrounding compound.",
+    "featured": false,
+    "order": 20,
+    "createdAt": "2026-09-23T00:00:00.000Z",
+    "updatedAt": "2026-09-23T00:00:00.000Z"
+  },
+  {
+    "id": "october-libra-interior",
+    "title": "Interior View",
+    "projectName": "Featured Building Project",
+    "projectLocation": "",
+    "category": "interior",
+    "imageUrl": "/assets/gallery/october-libra-interior.webp",
+    "description": "Interior finishing and completed space.",
+    "featured": false,
+    "order": 30,
+    "createdAt": "2026-09-23T00:00:00.000Z",
+    "updatedAt": "2026-09-23T00:00:00.000Z"
+  }
+]

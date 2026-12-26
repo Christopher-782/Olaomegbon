@@ -1,0 +1,330 @@
+/* Olaomegbon Group professional UI refinement
+   Deliberately restrained: flat surfaces, strong typography, limited motion,
+   no decorative iconography, glow, glassmorphism or novelty interactions. */
+
+:root {
+  --corp-navy: #102a43;
+  --corp-navy-strong: #0b2035;
+  --corp-blue: #24577a;
+  --corp-ink: #17212b;
+  --corp-muted: #657381;
+  --corp-line: #dfe5ea;
+  --corp-soft: #f5f7f9;
+  --corp-white: #ffffff;
+  --corp-radius: 8px;
+  --corp-radius-lg: 12px;
+  --corp-shadow: 0 10px 30px rgba(16, 42, 67, 0.08);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove generated-template visual noise. */
+.particle,
+#particles,
+.cursor-glow,
+.progress-bar,
+.wave-divider,
+.card-glow-bg,
+[class*="glow-"],
+[class*="neon-"],
+[class*="sparkle"],
+[class*="floating-shape"],
+[class*="decorative-shape"],
+[class*="blob"],
+[class*="orb"],
+[class*="confetti"] {
+  display: none !important;
+}
+
+/* Motion should support navigation, not decorate the page. */
+*, *::before, *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+.scroll-reveal,
+.scroll-reveal-left,
+.scroll-reveal-right,
+.scroll-reveal-scale,
+.animate-reveal,
+.animate-reveal-left,
+.animate-reveal-right,
+.animate-scale {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Flatten common glass and glow treatments. */
+.glass,
+.glass-dark,
+[class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.glass { background: rgba(255,255,255,.96) !important; border-color: var(--corp-line) !important; }
+.glass-dark { background: rgba(11,32,53,.94) !important; border-color: rgba(255,255,255,.18) !important; }
+
+/* Corporate typography: reduce oversized display treatment. */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.025em !important;
+  text-shadow: none !important;
+}
+
+h1 { line-height: 1.04 !important; }
+p { text-wrap: pretty; }
+
+.text-transparent.bg-clip-text,
+[class*="text-transparent"][class*="bg-clip-text"] {
+  color: inherit !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Restrained controls. */
+button,
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-glass,
+a[class*="btn"],
+a[class*="rounded-full"] {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+}
+
+button:hover,
+.btn:hover,
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline:hover,
+.btn-glass:hover,
+a[class*="btn"]:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Rounded pills everywhere are a strong template tell. */
+[class*="rounded-full"] { border-radius: 6px !important; }
+
+/* Corporate cards. */
+.company-card,
+.subsidiary-card,
+.stat-card,
+.service-card,
+.feature-card,
+.info-card,
+.value-card,
+.contact-card,
+.destination-card,
+.package-card,
+[class*="feature-card"],
+[class*="service-card"] {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.company-card:hover,
+.subsidiary-card:hover,
+.stat-card:hover,
+.service-card:hover,
+.feature-card:hover,
+.value-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Suppress empty icon shells left after removing icon markup. */
+.card-icon-wrap:empty,
+.icon-wrap:empty,
+.icon-box:empty,
+.service-icon:empty,
+.feature-icon:empty,
+.value-icon:empty,
+.contact-icon:empty,
+[class*="icon-wrap"]:empty,
+[class*="icon-box"]:empty,
+[class$="-icon"]:empty {
+  display: none !important;
+}
+
+/* Homepage refinement. */
+body:has(#heroTitle) .hero-dynamic::before {
+  animation: none !important;
+  background: linear-gradient(90deg, rgba(6,17,29,.88), rgba(6,17,29,.62)) !important;
+}
+body:has(#heroTitle) .hero-dynamic::after { background: none !important; }
+body:has(#heroTitle) .grid-bg { background-image: none !important; }
+body:has(#heroTitle) .hero-logo { animation: none !important; filter: none !important; }
+body:has(#heroTitle) #heroTitle {
+  font-size: clamp(3.2rem, 8vw, 6.8rem) !important;
+  max-width: 980px;
+  margin-inline: auto;
+}
+body:has(#heroTitle) .navbar.scrolled {
+  background: rgba(8,22,37,.97) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+body:has(#heroTitle) .ticker-track { animation: none !important; }
+body:has(#heroTitle) .ticker-wrapper { mask-image: none !important; -webkit-mask-image: none !important; }
+body:has(#heroTitle) .card-number { opacity: .2 !important; }
+body:has(#heroTitle) .subsidiary-card {
+  border: 1px solid rgba(255,255,255,.16) !important;
+  background: rgba(8,22,37,.84) !important;
+  border-radius: var(--corp-radius-lg) !important;
+}
+body:has(#heroTitle) .subsidiary-card:hover { border-color: rgba(255,255,255,.34) !important; }
+
+/* Generic Tailwind-based group pages. */
+body.font-sans .shadow-md,
+body.font-sans .shadow-lg,
+body.font-sans .shadow-xl,
+body.font-sans .shadow-2xl { box-shadow: var(--corp-shadow) !important; }
+body.font-sans .rounded-2xl,
+body.font-sans .rounded-3xl { border-radius: var(--corp-radius-lg) !important; }
+body.font-sans .rounded-xl,
+body.font-sans .rounded-lg { border-radius: var(--corp-radius) !important; }
+
+/* Hide empty visual placeholders that contained only an icon, but keep their text labels. */
+svg, i[class^="fa"], i[class*=" fa-"] { display: none !important; }
+
+/* Forms */
+input, select, textarea {
+  box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(36,87,122,.18) !important;
+  outline-offset: 1px;
+}
+
+/* Subsidiary standalone sites: neutralize excessive motion/shadows without erasing brand color. */
+.site-header,
+.header,
+.navbar,
+.main-nav {
+  box-shadow: none !important;
+}
+.card,
+[class*="-card"] {
+  transition: border-color .16s ease, background-color .16s ease !important;
+}
+
+/* FontAwesome-heavy pages retain spacing after icon removal; normalize those rows. */
+.icon,
+[class*="icon-"] {
+  box-shadow: none !important;
+}
+
+/* Accessibility: keep useful focus states visible. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #49789b !important;
+  outline-offset: 3px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; }
+}
+
+/* Additional de-templating for the more stylized subsidiary pages. */
+.deco-circle,
+.top-pattern,
+[class*="whatsapp-pulse"]::before,
+[class*="whatsapp-pulse"]::after {
+  display: none !important;
+}
+
+.gradient-text {
+  background: none !important;
+  color: var(--corp-navy) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.hero-badge,
+.collage-badge,
+.attr-badge,
+[class*="badge"] {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+/* Amusement / leisure page: retain energy in photography and copy, not in UI effects. */
+body:has(#attractionsGrid) {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  background: #fff !important;
+  color: var(--corp-ink) !important;
+}
+body:has(#attractionsGrid) .font-display { font-family: inherit !important; }
+body:has(#attractionsGrid) .nav-glass {
+  background: rgba(255,255,255,.98) !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--corp-line) !important;
+}
+body:has(#attractionsGrid) .magnetic-btn,
+body:has(#attractionsGrid) .ticket-3d-inner,
+body:has(#attractionsGrid) [class*="shadow-"] {
+  box-shadow: none !important;
+  transform: none !important;
+}
+body:has(#attractionsGrid) .ticket-3d-inner,
+body:has(#attractionsGrid) .attraction-card,
+body:has(#attractionsGrid) [class*="attr-"] {
+  border-radius: 8px !important;
+}
+body:has(#attractionsGrid) .attr-icon-box:empty,
+body:has(#attractionsGrid) [class*="icon"]:empty {
+  display: none !important;
+}
+body:has(#attractionsGrid) .pulse-glow { box-shadow: none !important; }
+body:has(#attractionsGrid) .gradient-text { color: #17324a !important; }
+
+/* Legal page: premium, editorial, and quiet. */
+body:has(#consultForm) .hero-orb,
+body:has(#consultForm) .whatsapp-pulse:empty { display: none !important; }
+body:has(#consultForm) .glass {
+  background: rgba(13,28,40,.9) !important;
+  box-shadow: none !important;
+}
+body:has(#consultForm) .practice-card,
+body:has(#consultForm) .hero-card { transform: none !important; box-shadow: none !important; }
+
+/* Real-estate page: remove decorative patterning and rounded dashboard treatment. */
+body:has(#statsGrid) .top-pattern { display: none !important; }
+body:has(#statsGrid) .property-card,
+body:has(#statsGrid) .testimonial-card,
+body:has(#statsGrid) [class*="shadow-card"],
+body:has(#statsGrid) [class*="shadow-soft"] { box-shadow: none !important; }
+
+/* Social links are now text, so style them as simple utility links rather than icon buttons. */
+a[aria-label="Facebook"],
+a[aria-label="Instagram"],
+a[aria-label="LinkedIn"],
+a[aria-label="TikTok"],
+a[aria-label="YouTube"],
+a[aria-label="X"],
+a[aria-label="WhatsApp"] {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: .78rem !important;
+  font-weight: 600 !important;
+}

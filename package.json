@@ -1,0 +1,17 @@
+{
+  "name": "olaomegbon-website",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Olaomegbon website with VPS-ready October Libra project gallery administration.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

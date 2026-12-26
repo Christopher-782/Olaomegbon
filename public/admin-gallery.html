@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Olaomegbon Website Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/admin/admin-gallery.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">Olaomegbon Group</p>
+          <h1>Website Admin</h1>
+          <p class="subhead">Manage website pages, page source, projects and gallery images from one dashboard.</p>
+        </div>
+        <a class="secondary-button" href="/" target="_blank" rel="noopener">View website</a>
+      </header>
+
+      <section class="auth-card" aria-labelledby="adminAccessTitle">
+        <div>
+          <h2 id="adminAccessTitle">Admin access</h2>
+          <p>Enter the private admin key configured on the VPS. It is kept only for this browser session.</p>
+        </div>
+        <div class="auth-controls">
+          <label class="sr-only" for="adminKey">Admin key</label>
+          <input id="adminKey" type="password" autocomplete="current-password" placeholder="Enter admin key" />
+          <button id="connectButton" class="primary-button" type="button">Connect</button>
+        </div>
+        <div id="authStatus" class="status-message" aria-live="polite"></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Website statistics">
+        <article class="stat-card"><span>Website pages</span><strong id="sitePageCount">0</strong></article>
+        <article class="stat-card"><span>Projects</span><strong id="projectCount">0</strong></article>
+        <article class="stat-card"><span>Total images</span><strong id="imageCount">0</strong></article>
+        <article class="stat-card"><span>Exterior</span><strong id="exteriorCount">0</strong></article>
+        <article class="stat-card"><span>Interior</span><strong id="interiorCount">0</strong></article>
+      </section>
+
+      <section class="workspace-card">
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button id="pagesTabButton" class="admin-tab active" type="button" role="tab" aria-selected="true">Website pages</button>
+          <button id="galleryTabButton" class="admin-tab" type="button" role="tab" aria-selected="false">Project gallery</button>
+        </div>
+
+        <div id="pagesWorkspace" class="admin-workspace" role="tabpanel">
+          <div class="workspace-toolbar">
+            <div>
+              <p class="eyebrow">Site manager</p>
+              <h2>Website pages</h2>
+              <p class="workspace-copy">Create, edit, preview, hide, restore or reset public pages.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="addPageButton" class="primary-button" type="button" disabled>+ New page</button>
+            </div>
+          </div>
+
+          <div class="filters-row page-filters-row">
+            <label class="search-field">
+              <span>Search pages</span>
+              <input id="pageSearchInput" type="search" placeholder="Search title or filename" />
+            </label>
+            <label>
+              <span>Status</span>
+              <select id="pageStatusFilter">
+                <option value="all">All pages</option>
+                <option value="published">Published</option>
+                <option value="deleted">Hidden / deleted</option>
+                <option value="modified">Modified</option>
+                <option value="custom">Custom pages</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="pagesState" class="gallery-state" aria-live="polite">Connect as admin to manage pages.</div>
+          <div id="pageList" class="page-list"></div>
+        </div>
+
+        <div id="galleryWorkspace" class="admin-workspace" role="tabpanel" hidden>
+          <div class="workspace-toolbar">
+            <div>
+              <p class="eyebrow">Manage content</p>
+              <h2>Project images</h2>
+            </div>
+            <div class="toolbar-actions">
+              <button id="addProjectButton" class="secondary-button" type="button" disabled>+ New project</button>
+              <button id="addImageButton" class="primary-button" type="button" disabled>+ Add image</button>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <label>
+              <span>Project</span>
+              <select id="projectFilter">
+                <option value="all">All projects</option>
+              </select>
+            </label>
+            <label>
+              <span>Category</span>
+              <select id="categoryFilter">
+                <option value="all">All categories</option>
+                <option value="exterior">Exterior</option>
+                <option value="interior">Interior</option>
+                <option value="progress">Progress</option>
+                <option value="construction">Construction</option>
+                <option value="site">Site</option>
+                <option value="general">General</option>
+              </select>
+            </label>
+            <label class="search-field">
+              <span>Search</span>
+              <input id="searchInput" type="search" placeholder="Search title, project or location" />
+            </label>
+          </div>
+
+          <div id="galleryState" class="gallery-state" aria-live="polite">Loading gallery…</div>
+          <div id="adminGallery" class="admin-gallery"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="pageDialog" class="image-dialog page-dialog">
+      <form id="pageForm" method="dialog" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Page editor</p>
+            <h2 id="pageDialogTitle">Edit page</h2>
+          </div>
+          <button id="closePageDialogButton" class="icon-button" type="button" aria-label="Close">×</button>
+        </div>
+
+        <input id="editingPageFilename" type="hidden" />
+
+        <div class="form-grid page-form-grid">
+          <label class="full-width">
+            <span>Page filename *</span>
+            <input id="pageFilename" maxlength="86" required placeholder="e.g. services.html" />
+            <small>Use lowercase letters, numbers and hyphens. .html is added automatically.</small>
+          </label>
+          <label class="full-width">
+            <span>Full page HTML *</span>
+            <textarea id="pageHtml" class="code-editor" spellcheck="false" required></textarea>
+            <small>This controls the complete public page. Invalid HTML can affect the page layout, so preview before saving major changes.</small>
+          </label>
+        </div>
+
+        <div id="pagePreviewWrap" class="page-preview-wrap" hidden>
+          <div class="preview-toolbar">
+            <strong>Draft preview</strong>
+            <button id="closePagePreviewButton" class="secondary-button compact-button" type="button">Close preview</button>
+          </div>
+          <iframe id="pagePreviewFrame" title="Page draft preview" sandbox="allow-forms allow-modals allow-popups allow-scripts"></iframe>
+        </div>
+
+        <div id="pageFormStatus" class="status-message" aria-live="polite"></div>
+
+        <div class="dialog-actions split-actions page-dialog-actions">
+          <div class="dialog-action-group destructive-actions">
+            <button id="deletePageButton" class="danger-button" type="button" hidden>Hide / delete page</button>
+            <button id="restorePageButton" class="secondary-button" type="button" hidden>Restore page</button>
+            <button id="resetPageButton" class="secondary-button" type="button" hidden>Reset original</button>
+          </div>
+          <div class="dialog-action-group">
+            <button id="previewPageButton" class="secondary-button" type="button">Preview draft</button>
+            <button id="cancelPageDialogButton" class="secondary-button" type="button">Cancel</button>
+            <button id="savePageButton" class="primary-button" type="submit">Save page</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="projectDialog" class="image-dialog project-dialog">
+      <form id="projectForm" method="dialog" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Project editor</p>
+            <h2 id="projectDialogTitle">New project</h2>
+          </div>
+          <button id="closeProjectDialogButton" class="icon-button" type="button" aria-label="Close">×</button>
+        </div>
+
+        <input id="editingProjectId" type="hidden" />
+
+        <div class="form-grid">
+          <label class="full-width">
+            <span>Project name *</span>
+            <input id="projectName" maxlength="140" required placeholder="e.g. Lekki Residential Duplex" />
+          </label>
+          <label class="full-width">
+            <span>Location</span>
+            <input id="projectLocation" maxlength="180" placeholder="e.g. Lekki, Lagos" />
+          </label>
+          <label class="full-width">
+            <span>Project description</span>
+            <textarea id="projectDescription" maxlength="1000" rows="4" placeholder="Optional internal/public project description"></textarea>
+          </label>
+        </div>
+
+        <div id="projectFormStatus" class="status-message" aria-live="polite"></div>
+
+        <div class="dialog-actions split-actions">
+          <button id="deleteProjectButton" class="danger-button" type="button" hidden>Delete project</button>
+          <div class="dialog-action-group">
+            <button id="cancelProjectDialogButton" class="secondary-button" type="button">Cancel</button>
+            <button id="saveProjectButton" class="primary-button" type="submit">Save project</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="imageDialog" class="image-dialog">
+      <form id="imageForm" method="dialog" novalidate>
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Image editor</p>
+            <h2 id="dialogTitle">Add project image</h2>
+          </div>
+          <button id="closeDialogButton" class="icon-button" type="button" aria-label="Close">×</button>
+        </div>
+
+        <input id="editingId" type="hidden" />
+
+        <div class="form-grid">
+          <label class="full-width">
+            <span>Project *</span>
+            <select id="imageProject" required></select>
+            <small>Create a project first if it does not appear here.</small>
+          </label>
+          <label>
+            <span>Image title *</span>
+            <input id="imageTitle" name="title" maxlength="120" required placeholder="e.g. Front elevation" />
+          </label>
+          <label>
+            <span>Category *</span>
+            <select id="imageCategory" name="category" required>
+              <option value="exterior">Exterior</option>
+              <option value="interior">Interior</option>
+              <option value="progress">Progress</option>
+              <option value="construction">Construction</option>
+              <option value="site">Site</option>
+              <option value="general">General</option>
+            </select>
+          </label>
+          <label>
+            <span>Display order</span>
+            <input id="imageOrder" name="order" type="number" step="1" value="0" />
+          </label>
+          <label class="full-width">
+            <span id="imageFileLabel">Image file *</span>
+            <input id="imageFile" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" />
+            <small>JPEG, PNG, WebP, GIF or AVIF. Maximum 10 MB.</small>
+          </label>
+          <label class="full-width">
+            <span>Description</span>
+            <textarea id="imageDescription" name="description" maxlength="800" rows="4" placeholder="Optional short description"></textarea>
+          </label>
+        </div>
+
+        <div class="image-preview-wrap">
+          <span>Preview</span>
+          <div id="imagePreview" class="image-preview"><span>No image selected</span></div>
+        </div>
+
+        <div id="formStatus" class="status-message" aria-live="polite"></div>
+
+        <div class="dialog-actions">
+          <button id="cancelDialogButton" class="secondary-button" type="button">Cancel</button>
+          <button id="saveImageButton" class="primary-button" type="submit">Save image</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="assets/admin/admin-gallery.js"></script>
+  </body>
+</html>

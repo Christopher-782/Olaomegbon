@@ -1,0 +1,2502 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Olaomegbon Group - A diversified conglomerate in Nigeria with subsidiaries in tourism, education, entertainment, real estate, investments, and legal services."
+    />
+    <title>Olaomegbon Group | Diversified Excellence</title>
+
+    <!-- Modern Typography: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Inter"', "system-ui", "sans-serif"],
+              heading: ['"Outfit"', "system-ui", "sans-serif"],
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+            },
+            colors: {
+              primary: "#0a0a0a",
+              secondary: "#000000",
+              accent: "#1e3a8a",
+              blue: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+                950: "#172554",
+              },
+              subsidiary: {
+                tours: "#0ea5e9",
+                sel: "#6366f1",
+                park: "#10b981",
+                october: "#f59e0b",
+                ventures: "#8b5cf6",
+                attorneys: "#64748b",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* ===== DYNAMIC HERO BACKGROUND ===== */
+      .hero-dynamic {
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Animated gradient overlay for visual interest */
+      .hero-dynamic::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(10, 10, 10, 0.4) 0%,
+          rgba(15, 23, 42, 0.3) 25%,
+          rgba(30, 58, 138, 0.2) 50%,
+          rgba(10, 10, 10, 0.35) 75%,
+          rgba(0, 0, 0, 0.5) 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        z-index: 1;
+      }
+
+      /* Bottom vignette for smooth transition */
+      .hero-dynamic::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40%;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.75) 0%,
+          rgba(0, 0, 0, 0.25) 50%,
+          transparent 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Floating particles */
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(59, 130, 246, 0.3);
+        animation: floatUp linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* ===== GLASSMORPHISM ===== */
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .glass-dark {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+      }
+
+      /* ===== ANIMATED GLOW ===== */
+      .glow-blue {
+        box-shadow:
+          0 0 20px rgba(59, 130, 246, 0.3),
+          0 0 40px rgba(59, 130, 246, 0.1);
+        animation: glowPulse 3s ease-in-out infinite;
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 20px rgba(59, 130, 246, 0.3),
+            0 0 40px rgba(59, 130, 246, 0.1);
+        }
+        50% {
+          box-shadow:
+            0 0 30px rgba(59, 130, 246, 0.5),
+            0 0 60px rgba(59, 130, 246, 0.2);
+        }
+      }
+
+      /* ===== CARD STYLES ===== */
+      .company-card {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .company-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(59, 130, 246, 0.1),
+          transparent
+        );
+        transition: left 0.7s ease;
+      }
+
+      .company-card:hover::before {
+        left: 100%;
+      }
+
+      .card-tours:hover {
+        box-shadow: 0 20px 50px -15px rgba(14, 165, 233, 0.4);
+        border-color: #0ea5e9;
+        transform: translateY(-8px) scale(1.02);
+      }
+      .card-sel:hover {
+        box-shadow: 0 20px 50px -15px rgba(99, 102, 241, 0.4);
+        border-color: #6366f1;
+        transform: translateY(-8px) scale(1.02);
+      }
+      .card-park:hover {
+        box-shadow: 0 20px 50px -15px rgba(16, 185, 129, 0.4);
+        border-color: #10b981;
+        transform: translateY(-8px) scale(1.02);
+      }
+      .card-october:hover {
+        box-shadow: 0 20px 50px -15px rgba(245, 158, 11, 0.4);
+        border-color: #f59e0b;
+        transform: translateY(-8px) scale(1.02);
+      }
+      .card-ventures:hover {
+        box-shadow: 0 20px 50px -15px rgba(139, 92, 246, 0.4);
+        border-color: #8b5cf6;
+        transform: translateY(-8px) scale(1.02);
+      }
+      .card-attorneys:hover {
+        box-shadow: 0 20px 50px -15px rgba(100, 116, 139, 0.4);
+        border-color: #64748b;
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .animate-reveal {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+      }
+
+      .animate-reveal-left {
+        animation: fadeInLeft 0.8s ease-out forwards;
+        opacity: 0;
+      }
+
+      .animate-reveal-right {
+        animation: fadeInRight 0.8s ease-out forwards;
+        opacity: 0;
+      }
+
+      .animate-scale {
+        animation: scaleIn 0.6s ease-out forwards;
+        opacity: 0;
+      }
+
+      /* Stagger delays */
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+      .delay-400 {
+        animation-delay: 0.4s;
+      }
+      .delay-500 {
+        animation-delay: 0.5s;
+      }
+
+      /* ===== SCROLL REVEAL ===== */
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .scroll-reveal.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .scroll-reveal-left {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .scroll-reveal-left.revealed {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .scroll-reveal-right {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .scroll-reveal-right.revealed {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .scroll-reveal-scale {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .scroll-reveal-scale.revealed {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar {
+        transition: all 0.4s ease;
+      }
+
+      .navbar.scrolled {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ===== BUTTON EFFECTS ===== */
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-glass {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+
+      .btn-glass:hover {
+        background: rgba(59, 130, 246, 0.2);
+        border-color: rgba(59, 130, 246, 0.5);
+        transform: translateY(-2px);
+      }
+
+      /* ===== STAT CARD ===== */
+      .stat-card {
+        transition: all 0.4s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-card:hover .stat-number {
+        transform: scale(1.1);
+        color: #60a5fa;
+      }
+
+      .stat-number {
+        transition: all 0.4s ease;
+      }
+
+      /* ===== MISSION SECTION ===== */
+      .mission-quote {
+        position: relative;
+      }
+
+      .mission-quote::before {
+        content: '"';
+        position: absolute;
+        top: -40px;
+        left: -20px;
+        font-size: 120px;
+        color: rgba(59, 130, 246, 0.1);
+        font-family: serif;
+        line-height: 1;
+      }
+
+      /* ===== PROGRESS BAR ===== */
+      .progress-bar {
+        height: 3px;
+        background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+        background-size: 200% 100%;
+        animation: shimmer 2s linear infinite;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        width: 0%;
+        transition: width 0.1s ease;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      /* ===== GRID BACKGROUND ===== */
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+
+      /* ===== CURSOR GLOW ===== */
+      .cursor-glow {
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s ease;
+      }
+
+      /* ===== SECTION DIVIDER ===== */
+      .section-divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(59, 130, 246, 0.5),
+          transparent
+        );
+      }
+
+      /* ===== HOVER LINE EFFECT ===== */
+      .hover-line {
+        position: relative;
+        display: inline-block;
+      }
+
+      .hover-line::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        transition: width 0.4s ease;
+      }
+
+      .hover-line:hover::after {
+        width: 100%;
+      }
+
+      /* ===== NEON TEXT ===== */
+      .neon-text {
+        text-shadow:
+          0 0 10px rgba(59, 130, 246, 0.5),
+          0 0 20px rgba(59, 130, 246, 0.3),
+          0 0 30px rgba(59, 130, 246, 0.2);
+      }
+
+      /* ===== SCROLLBAR ===== */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #1e3a8a, #3b82f6);
+        border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #3b82f6, #60a5fa);
+      }
+
+      /* ===== HERO LOGO ANIMATION ===== */
+      .hero-logo {
+        animation:
+          logoFloat 4s ease-in-out infinite,
+          logoGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes logoFloat {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.02);
+        }
+      }
+
+      @keyframes logoGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.6))
+            drop-shadow(0 0 60px rgba(30, 58, 138, 0.3));
+        }
+        50% {
+          filter: drop-shadow(0 0 50px rgba(59, 130, 246, 0.8))
+            drop-shadow(0 0 100px rgba(30, 58, 138, 0.5));
+        }
+      }
+
+      @keyframes logoSpinIn {
+        0% {
+          transform: rotate(-180deg) scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: rotate(0deg) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .hero-logo-entrance {
+        animation:
+          logoSpinIn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+          logoFloat 4s ease-in-out infinite 1.2s,
+          logoGlow 3s ease-in-out infinite 1.2s;
+      }
+
+      .card-tours {
+        --card-accent: #0ea5e9;
+        --card-glow: rgba(14, 165, 233, 0.4);
+      }
+      .card-sel {
+        --card-accent: #6366f1;
+        --card-glow: rgba(99, 102, 241, 0.4);
+      }
+      .card-park {
+        --card-accent: #10b981;
+        --card-glow: rgba(16, 185, 129, 0.4);
+      }
+      .card-october {
+        --card-accent: #f59e0b;
+        --card-glow: rgba(245, 158, 11, 0.4);
+      }
+      .card-ventures {
+        --card-accent: #8b5cf6;
+        --card-glow: rgba(139, 92, 246, 0.4);
+      }
+      .card-attorneys {
+        --card-accent: #64748b;
+        --card-glow: rgba(100, 116, 139, 0.4);
+      }
+
+      /* ===== TICKER ANIMATION ===== */
+      .ticker-wrapper {
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 10%,
+          black 90%,
+          transparent
+        );
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 10%,
+          black 90%,
+          transparent
+        );
+      }
+
+      .ticker-track {
+        animation: tickerScroll 20s linear infinite;
+        width: max-content;
+      }
+
+      .ticker-track:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes tickerScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ===== MOBILE MENU ===== */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      /* ===== HAMBURGER ===== */
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: white;
+        margin: 6px 0;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      /* ===== WAVY DIVIDER ===== */
+      .wave-divider {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+      }
+
+      .wave-divider svg {
+        position: relative;
+        display: block;
+        width: calc(100% + 1.3px);
+        height: 80px;
+      }
+    </style>
+    <link
+      rel="icon"
+      type="image/avif"
+      href="https://res.cloudinary.com/deoqw88yb/image/upload/v1778490756/ChatGPT_Image_May_11_2026_10_07_57_AM_powpnk.avif"
+    />
+    <link
+      rel="shortcut icon"
+      type="image/avif"
+      href="https://res.cloudinary.com/deoqw88yb/image/upload/v1778490756/ChatGPT_Image_May_11_2026_10_07_57_AM_powpnk.avif"
+    />
+    <base target="_blank" />
+    <base target="_blank" />
+  </head>
+  <body class="font-sans text-slate-200 antialiased tracking-tight relative">
+    <!-- Global Background Image -->
+    <div
+      class="fixed inset-0 z-0"
+      style="
+        background-image: url(&quot;https://res.cloudinary.com/deoqw88yb/image/upload/v1778486480/Professional_corporate_hero_image_for_Olaomegbon_Group_a_multi-sector_conglomerate_featuring_modern_skyscrapers_and_business_buildings_representing_diverse_industries_with_elements_symbolizing_i_k6nkkc.avif&quot;);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+      "
+    ></div>
+    <!-- Global Dark Overlay -->
+    <div class="fixed inset-0 z-0 bg-black/50"></div>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Cursor Glow (Desktop only) -->
+    <div class="cursor-glow hidden lg:block" id="cursorGlow"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4" id="navbar">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 group">
+          <img
+            src="https://res.cloudinary.com/deoqw88yb/image/upload/v1778490756/ChatGPT_Image_May_11_2026_10_07_57_AM_powpnk.avif"
+            alt="Olaomegbon Group"
+            class="h-10 w-auto object-contain group-hover:scale-110 transition-transform duration-500"
+            style="filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.5))"
+          />
+          <span
+            class="text-xl font-heading font-bold text-white group-hover:text-blue-400 transition-colors tracking-wide"
+            >Olaomegbon</span
+          >
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#companies"
+            class="hover-line text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors"
+            >Subsidiaries</a
+          >
+          <a
+            href="#stats"
+            class="hover-line text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors"
+            >Impact</a
+          >
+          <a
+            href="#mission"
+            class="hover-line text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors"
+            >Mission</a
+          >
+          <a
+            href="#contact"
+            class="hover-line text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors"
+            >Contact</a
+          >
+          <a
+            href="#contact"
+            class="btn-primary bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-heading font-bold hover:bg-blue-500 tracking-wide"
+          >
+            Get in Touch
+          </a>
+        </div>
+
+        <button class="hamburger md:hidden" id="hamburgerBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      class="mobile-menu fixed top-0 right-0 w-80 h-full bg-black/95 backdrop-blur-xl z-40 border-l border-blue-900/30 p-8 pt-24"
+      id="mobileMenu"
+    >
+      <div class="flex flex-col gap-6">
+        <a
+          href="#companies"
+          class="text-lg font-medium text-slate-300 hover:text-blue-400 transition-colors mobile-link"
+          >Subsidiaries</a
+        >
+        <a
+          href="#stats"
+          class="text-lg font-medium text-slate-300 hover:text-blue-400 transition-colors mobile-link"
+          >Impact</a
+        >
+        <a
+          href="#mission"
+          class="text-lg font-medium text-slate-300 hover:text-blue-400 transition-colors mobile-link"
+          >Mission</a
+        >
+        <a
+          href="#contact"
+          class="text-lg font-medium text-slate-300 hover:text-blue-400 transition-colors mobile-link"
+          >Contact</a
+        >
+        <a
+          href="#contact"
+          class="btn-primary bg-blue-600 text-white px-6 py-3 rounded-full text-sm font-heading font-bold hover:bg-blue-500 text-center mt-4 mobile-link tracking-wide"
+        >
+          Get in Touch
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="hero-dynamic text-white pt-24 pb-16 md:pt-48 md:pb-40 relative overflow-hidden min-h-[auto] md:min-h-screen flex items-center"
+    >
+      <!-- Floating Particles Container -->
+      <div
+        id="particles"
+        class="absolute inset-0 pointer-events-none"
+        style="z-index: 3"
+      ></div>
+
+      <!-- Decorative Elements -->
+      <div
+        class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] animate-pulse"
+        style="z-index: 3"
+      ></div>
+      <div
+        class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-800/10 rounded-full blur-[120px] animate-pulse"
+        style="animation-delay: 1s; z-index: 3"
+      ></div>
+      <div
+        class="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-[100px] animate-pulse"
+        style="animation-delay: 2s; z-index: 3"
+      ></div>
+
+      <!-- Grid Background -->
+      <div class="absolute inset-0 grid-bg opacity-50" style="z-index: 3"></div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 text-center relative"
+        style="z-index: 4"
+      >
+        <!-- Logo -->
+        <div class="mb-6 animate-reveal">
+          <img
+            src="https://res.cloudinary.com/deoqw88yb/image/upload/v1778490756/ChatGPT_Image_May_11_2026_10_07_57_AM_powpnk.avif"
+            alt="Olaomegbon Group"
+            class="hero-logo hero-logo-entrance h-16 sm:h-20 md:h-36 w-auto mx-auto object-contain"
+            style="
+              filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.6))
+                drop-shadow(0 0 60px rgba(30, 58, 138, 0.3));
+            "
+          />
+        </div>
+
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 glass-dark px-3 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-medium mb-6 md:mb-8 animate-reveal glow-blue"
+        >
+          <span class="relative flex h-2.5 w-2.5">
+            <span
+              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"
+            ></span>
+            <span
+              class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"
+            ></span>
+          </span>
+          <span class="text-blue-300 font-heading font-medium tracking-wide"
+            >Nigeria's Premier Conglomerate</span
+          >
+        </div>
+
+        <!-- Main Heading -->
+        <h1
+          class="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-heading font-black mb-6 md:mb-8 tracking-tighter animate-reveal delay-100"
+          id="heroTitle"
+        >
+          <span class="text-white">Olaomegbon</span>
+          <span
+            class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 neon-text"
+            >Group</span
+          >
+        </h1>
+
+        <!-- Subtitle -->
+        <p
+          class="text-base md:text-2xl text-slate-400 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed font-light animate-reveal delay-200 px-4 md:px-0"
+        >
+          Driving economic evolution through strategic excellence in tourism,
+          education, real estate, and professional services.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div
+          class="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center animate-reveal delay-300 px-4 md:px-0"
+        >
+          <a
+            href="#companies"
+            class="btn-primary bg-blue-600 text-white px-6 md:px-10 py-3 md:py-4 rounded-full font-heading font-bold text-sm md:text-lg shadow-xl shadow-blue-600/30 tracking-wide"
+          >
+            Explore Our Ecosystem
+          </a>
+          <a
+            href="#mission"
+            class="btn-glass glass-dark text-white px-6 md:px-10 py-3 md:py-4 rounded-full font-heading font-bold text-sm md:text-lg tracking-wide"
+          >
+            Our Story
+          </a>
+        </div>
+
+        <!-- Value Proposition Bar -->
+        <div
+          class="mt-10 md:mt-16 mb-6 md:mb-8 animate-reveal delay-400"
+          style="z-index: 5; position: relative"
+        >
+          <div
+            class="glass-dark rounded-2xl px-4 md:px-8 py-4 md:py-5 max-w-3xl mx-auto border border-blue-500/20 mx-4 md:mx-auto"
+          >
+            <p
+              class="text-slate-300 text-xs md:text-base font-light leading-relaxed text-center"
+            >
+              <span class="text-blue-400 font-heading font-semibold"
+                >One Vision.</span
+              >
+              Six Industries.
+              <span class="text-blue-400 font-heading font-semibold"
+                >Infinite Possibilities.</span
+              >
+              From tourism to legal services, we build Nigeria's future across
+              every sector that matters.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div
+          class="grid grid-cols-3 gap-3 md:gap-6 max-w-2xl mx-auto mt-6 md:mt-8 mb-6 md:mb-8 animate-reveal delay-500"
+          style="z-index: 5; position: relative"
+        >
+          <div class="text-center">
+            <div class="text-xl md:text-3xl font-heading font-bold text-white">
+              6
+            </div>
+            <div
+              class="text-[10px] md:text-xs text-slate-400 uppercase tracking-wider mt-1 font-heading"
+            >
+              Subsidiaries
+            </div>
+          </div>
+          <div class="text-center border-x border-slate-700/50 px-1 md:px-0">
+            <div class="text-xl md:text-3xl font-heading font-bold text-white">
+              15+
+            </div>
+            <div
+              class="text-[10px] md:text-xs text-slate-400 uppercase tracking-wider mt-1 font-heading"
+            >
+              Years Active
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="text-xl md:text-3xl font-heading font-bold text-white">
+              6
+            </div>
+            <div
+              class="text-[10px] md:text-xs text-slate-400 uppercase tracking-wider mt-1 font-heading"
+            >
+              Industries
+            </div>
+          </div>
+        </div>
+
+        <!-- Subsidiary Ticker -->
+        <div
+          class="hidden md:block mt-6 mb-8 overflow-hidden animate-reveal delay-500"
+          style="z-index: 5; position: relative"
+        >
+          <div class="flex items-center justify-center gap-3 mb-3">
+            <div
+              class="h-px w-12 bg-gradient-to-r from-transparent to-blue-500/50"
+            ></div>
+            <span
+              class="text-xs text-slate-500 uppercase tracking-[0.2em] font-heading"
+              >Our Ecosystem</span
+            >
+            <div
+              class="h-px w-12 bg-gradient-to-l from-transparent to-blue-500/50"
+            ></div>
+          </div>
+          <div class="ticker-wrapper relative">
+            <div class="ticker-track flex gap-8 items-center">
+              <span
+                class="text-slate-400 text-sm font-heading whitespace-nowrap flex items-center gap-2"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-subsidiary-tours"
+                ></span>
+                Gigantic Tours and Guide
+              </span>
+
+              <span
+                class="text-slate-400 text-sm font-heading whitespace-nowrap flex items-center gap-2"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-subsidiary-sel"></span>
+                SEL Center Amuzement Park and Zoo
+              </span>
+
+              <!-- <span
+                class="text-slate-400 text-sm font-heading whitespace-nowrap flex items-center gap-2"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-subsidiary-park"
+                ></span>
+              </span> -->
+              <span class="text-slate-500">•</span>
+              <span
+                class="text-slate-400 text-sm font-heading whitespace-nowrap flex items-center gap-2"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-subsidiary-october"
+                ></span>
+                October Libra Building and Property Co
+              </span>
+
+              <span
+                class="text-slate-400 text-sm font-heading whitespace-nowrap flex items-center gap-2"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-subsidiary-ventures"
+                ></span>
+                Olaomegbon Ventures
+              </span>
+              <span class="text-slate-500">•</span>
+              <span
+                class="text-slate-400 text-sm font-heading whitespace-nowrap flex items-center gap-2"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-subsidiary-attorneys"
+                ></span>
+                Mainstreet Attorneys
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile: Simple Subsidiary Pills -->
+        <div
+          class="md:hidden mt-4 mb-6 animate-reveal delay-500"
+          style="z-index: 5; position: relative"
+        >
+          <div class="flex flex-wrap justify-center gap-2">
+            <span
+              class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[10px] text-slate-300 font-heading"
+              >Gigantic Tours and Guide</span
+            >
+            <span
+              class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[10px] text-slate-300 font-heading"
+              >SEL Center Amusement Park And Zoo</span
+            >
+
+            <span
+              class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[10px] text-slate-300 font-heading"
+              >October Libra Building And Property Co</span
+            >
+            <span
+              class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[10px] text-slate-300 font-heading"
+            >
+              Olaomegbon Ventures</span
+            >
+            <span
+              class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[10px] text-slate-300 font-heading"
+              >Mainstreet Attorneys</span
+            >
+          </div>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div
+          class="mt-4 animate-reveal delay-500"
+          style="z-index: 5; position: relative"
+        >
+          <p
+            class="text-[10px] md:text-xs text-slate-500 uppercase tracking-[0.2em] font-heading text-center mb-3 md:mb-4"
+          >
+            Operating Across Nigeria
+          </p>
+          <div
+            class="flex items-center justify-center gap-4 md:gap-8 lg:gap-12 flex-wrap"
+          >
+            <div class="flex items-center gap-1.5 md:gap-2 text-slate-400">
+              <svg
+                class="w-3 h-3 md:w-4 md:h-4 text-blue-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              <span class="text-xs md:text-sm font-light">Lagos</span>
+            </div>
+            <div class="flex items-center gap-1.5 md:gap-2 text-slate-400">
+              <svg
+                class="w-3 h-3 md:w-4 md:h-4 text-blue-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              <span class="text-xs md:text-sm font-light">Abuja</span>
+            </div>
+            <div class="flex items-center gap-1.5 md:gap-2 text-slate-400">
+              <svg
+                class="w-3 h-3 md:w-4 md:h-4 text-blue-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              <span class="text-xs md:text-sm font-light">Port Harcourt</span>
+            </div>
+            <div class="flex items-center gap-1.5 md:gap-2 text-slate-400">
+              <svg
+                class="w-3 h-3 md:w-4 md:h-4 text-blue-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <span class="text-xs md:text-sm font-light">Nationwide</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div
+          class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+          style="z-index: 5"
+        >
+          <svg
+            class="w-6 h-6 text-blue-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            ></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Wave Divider -->
+      <div class="wave-divider" style="z-index: 5">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path
+            d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+            fill="#000000"
+            opacity="1"
+          ></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Mission Statement -->
+    <section id="mission" class="py-24 md:py-32 relative overflow-hidden">
+      <!-- Section overlay for readability -->
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
+      <div
+        class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-950/20 to-transparent"
+      ></div>
+
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+          <div class="md:col-span-4 scroll-reveal-left">
+            <h2
+              class="text-sm font-heading font-bold uppercase tracking-[0.3em] text-blue-400 mb-4"
+            >
+              Our Purpose
+            </h2>
+            <div
+              class="h-1 w-16 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"
+            ></div>
+            <div class="mt-8 space-y-4">
+              <div class="flex items-center gap-3 text-slate-400">
+                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                <span class="text-sm font-light">Innovation First</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                <span class="text-sm font-light">Excellence Always</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-400">
+                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                <span class="text-sm font-light">Growth Focused</span>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-8 scroll-reveal-right">
+            <div class="mission-quote">
+              <p
+                class="text-2xl md:text-4xl lg:text-5xl font-serif font-medium text-white leading-tight italic"
+              >
+                "To deliver exceptional value across diverse sectors, creating
+                sustainable growth and positive impact for the Nigerian
+                economy."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- CEO message -->
+    <section
+      id="ceo-message"
+      aria-labelledby="ceo-heading"
+      class="relative scroll-mt-20 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 py-16 md:py-24"
+    >
+      <div
+        class="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-12 lg:gap-20"
+      >
+        <figure
+          data-ceo-reveal
+          class="relative mx-auto w-full max-w-sm md:col-span-5"
+        >
+          <div
+            aria-hidden="true"
+            class="absolute -bottom-2 -left-2 h-2/3 w-2/3 rounded-bl-2xl border-b-2 border-l-2 border-blue-400"
+          ></div>
+          <img
+            src="https://res.cloudinary.com/deoqw88yb/image/upload/v1798279049/Thoughtful_Executive_Office_Portrait_wptrmv.avif"
+            alt="Chief Executive Officer of Olaomegbon Group"
+            width="1086"
+            height="1448"
+            loading="lazy"
+            decoding="async"
+            class="relative block h-auto w-full rounded-2xl shadow-2xl"
+          />
+        </figure>
+        <div class="md:col-span-7">
+          <p
+            data-ceo-reveal
+            class="flex items-center gap-3 font-heading text-xs font-semibold uppercase tracking-[0.24em] text-blue-300"
+          >
+            <span aria-hidden="true" class="h-px w-10 bg-blue-400"></span
+            >Leadership
+          </p>
+          <h2
+            data-ceo-reveal
+            id="ceo-heading"
+            class="mt-4 font-heading text-4xl font-semibold tracking-tight text-white lg:text-5xl"
+          >
+            A Message from the CEO
+          </h2>
+          <!-- Draft copy for CEO review -->
+          <div
+            data-ceo-reveal
+            class="mt-7 space-y-5 text-base leading-relaxed text-slate-300"
+          >
+            <p
+              class="font-serif text-2xl italic leading-snug text-white lg:text-3xl"
+            >
+              Welcome to Olaomegbon Group.
+            </p>
+            <p>
+              When a family plans a holiday, a student walks into a classroom or
+              a business owner seeks legal advice, each of them is placing their
+              trust in us. Earning that trust is a responsibility I share with
+              every member of our team.
+            </p>
+            <p>
+              As we grow across Nigeria, I want us to keep listening to the
+              people we serve. Your feedback helps us improve our services and
+              decide where to invest next.
+            </p>
+            <p>Thank you for being part of our story.</p>
+          </div>
+          <div data-ceo-reveal class="mt-8 border-l-2 border-blue-400 pl-4">
+            <p class="font-heading text-lg font-semibold text-white">
+              Chief Executive Officer
+            </p>
+            <p class="text-sm text-blue-200">Olaomegbon Group</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companies Grid -->
+    <section id="companies" class="py-24 md:py-32 relative overflow-hidden">
+      <style>
+        /* Premium subsidiary portfolio. All rules are scoped to #companies. */
+        #companies {
+          isolation: isolate;
+        }
+        #companies::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -2;
+          background:
+            linear-gradient(
+              180deg,
+              rgba(2, 8, 23, 0.82),
+              rgba(3, 10, 28, 0.94)
+            ),
+            radial-gradient(
+              circle at 12% 10%,
+              rgba(37, 99, 235, 0.11),
+              transparent 34%
+            ),
+            radial-gradient(
+              circle at 88% 82%,
+              rgba(15, 118, 110, 0.08),
+              transparent 32%
+            );
+        }
+        #companies::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background:
+            linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+            linear-gradient(
+              90deg,
+              rgba(255, 255, 255, 0.018) 1px,
+              transparent 1px
+            );
+          background-size: 72px 72px;
+          -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            #000 18%,
+            #000 82%,
+            transparent
+          );
+          mask-image: linear-gradient(
+            to bottom,
+            transparent,
+            #000 18%,
+            #000 82%,
+            transparent
+          );
+        }
+        #companies .portfolio-wrap {
+          width: min(100% - 3rem, 1280px);
+          margin-inline: auto;
+        }
+        #companies .portfolio-heading {
+          display: grid;
+          grid-template-columns: minmax(0, 760px) 1fr;
+          gap: 4rem;
+          align-items: end;
+          margin-bottom: 3.5rem;
+        }
+        #companies .portfolio-kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.9rem;
+          margin-bottom: 1rem;
+          color: #7dd3fc;
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+        }
+        #companies .portfolio-kicker::after {
+          content: "";
+          width: 2.75rem;
+          height: 1px;
+          background: rgba(125, 211, 252, 0.55);
+        }
+        #companies .portfolio-title {
+          margin: 0;
+          color: #f8fafc;
+          font-family: "Outfit", "Inter", system-ui, sans-serif;
+          font-size: clamp(2.65rem, 5vw, 5rem);
+          font-weight: 700;
+          line-height: 0.98;
+          letter-spacing: -0.045em;
+        }
+        #companies .portfolio-title span {
+          color: #60a5fa;
+        }
+        #companies .portfolio-intro {
+          max-width: 44rem;
+          margin-top: 1.35rem;
+          color: #a9b5c8;
+          font-size: clamp(1rem, 1.5vw, 1.18rem);
+          line-height: 1.75;
+        }
+        #companies .portfolio-heading-rule {
+          align-self: center;
+          width: 100%;
+          height: 1px;
+          background: linear-gradient(
+            90deg,
+            rgba(96, 165, 250, 0.28),
+            transparent
+          );
+        }
+        #companies .subsidiary-grid {
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 1.5rem;
+        }
+        #companies .portfolio-card {
+          grid-column: span 2;
+          min-width: 0;
+        }
+        #companies .portfolio-card:nth-child(4) {
+          grid-column: 2 / span 2;
+        }
+        #companies .portfolio-card:nth-child(5) {
+          grid-column: 4 / span 2;
+        }
+
+        #companies .portfolio-card-link {
+          --category: #60a5fa;
+          position: relative;
+          display: flex;
+          min-height: 100%;
+          flex-direction: column;
+          overflow: hidden;
+          border: 1px solid rgba(148, 163, 184, 0.17);
+          border-radius: 1.15rem;
+          background: rgba(5, 13, 31, 0.92);
+          box-shadow: 0 20px 55px rgba(0, 0, 0, 0.18);
+          color: inherit;
+          text-decoration: none;
+          transition:
+            transform 220ms ease,
+            border-color 220ms ease,
+            box-shadow 220ms ease,
+            background-color 220ms ease;
+        }
+        #companies .portfolio-card-link:hover {
+          transform: translateY(-5px);
+          border-color: var(--category);
+          background: rgba(7, 17, 38, 0.97);
+          box-shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
+        }
+        #companies .portfolio-card-link:focus-visible {
+          outline: 3px solid rgba(147, 197, 253, 0.85);
+          outline-offset: 4px;
+        }
+        #companies .portfolio-card-link[data-category="travel"] {
+          --category: #38bdf8;
+        }
+        #companies .portfolio-card-link[data-category="education"] {
+          --category: #818cf8;
+        }
+        #companies .portfolio-card-link[data-category="real-estate"] {
+          --category: #f59e0b;
+        }
+        #companies .portfolio-card-link[data-category="investments"] {
+          --category: #a78bfa;
+        }
+        #companies .portfolio-card-link[data-category="legal"] {
+          --category: #5eead4;
+        }
+
+        #companies .portfolio-image-wrap {
+          position: relative;
+          aspect-ratio: 16 / 9;
+          overflow: hidden;
+          background: #0f172a;
+        }
+        #companies .portfolio-image-wrap::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            rgba(3, 10, 25, 0.44),
+            transparent 52%
+          );
+          pointer-events: none;
+        }
+        #companies .portfolio-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transform: scale(1.001);
+          filter: saturate(0.86) contrast(1.04);
+          transition:
+            transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
+            filter 350ms ease;
+        }
+        #companies .portfolio-card-link:hover .portfolio-image {
+          transform: scale(1.035);
+          filter: saturate(0.96) contrast(1.04);
+        }
+        /* Full-logo treatments for square brand artwork, not photography. */
+        #companies
+          .portfolio-card-link:is(
+            [data-category="investments"],
+            [data-category="legal"]
+          )
+          .portfolio-image-wrap {
+          aspect-ratio: 4 / 3;
+          background: #ffffff;
+        }
+        #companies
+          .portfolio-card-link:is(
+            [data-category="investments"],
+            [data-category="legal"]
+          )
+          .portfolio-image-wrap::after {
+          display: none;
+        }
+        #companies
+          .portfolio-card-link:is(
+            [data-category="investments"],
+            [data-category="legal"]
+          )
+          .portfolio-image {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center;
+          transform: none;
+          filter: none;
+        }
+        #companies
+          .portfolio-card-link:is(
+            [data-category="investments"],
+            [data-category="legal"]
+          ):hover
+          .portfolio-image {
+          transform: none;
+          filter: none;
+        }
+
+        #companies .portfolio-category {
+          position: absolute;
+          top: 1rem;
+          left: 1rem;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          min-height: 1.9rem;
+          padding: 0.38rem 0.68rem;
+          border: 1px solid var(--category);
+          border-radius: 999px;
+          background: rgba(3, 10, 25, 0.78);
+          color: var(--category);
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 0.11em;
+          line-height: 1;
+          text-transform: uppercase;
+          backdrop-filter: blur(8px);
+        }
+        #companies .portfolio-content {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          padding: 1.65rem 1.6rem 1.5rem;
+        }
+        #companies .portfolio-company {
+          margin: 0;
+          color: #f8fafc;
+          font-family: "Outfit", "Inter", system-ui, sans-serif;
+          font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+          font-weight: 650;
+          line-height: 1.23;
+          letter-spacing: -0.025em;
+        }
+        #companies .portfolio-description {
+          margin: 0.9rem 0 1.5rem;
+          color: #97a6bc;
+          font-size: 0.92rem;
+          line-height: 1.7;
+        }
+        #companies .portfolio-action {
+          display: inline-flex;
+          align-items: center;
+          width: fit-content;
+          margin-top: auto;
+          padding-top: 0.1rem;
+          border-bottom: 1px solid rgba(147, 197, 253, 0.35);
+          color: #dbeafe;
+          font-size: 0.83rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          transition:
+            color 180ms ease,
+            border-color 180ms ease;
+        }
+        #companies .portfolio-card-link:hover .portfolio-action {
+          color: var(--category);
+          border-color: var(--category);
+        }
+
+        @media (max-width: 1023px) {
+          #companies .portfolio-heading {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+          }
+          #companies .portfolio-heading-rule {
+            max-width: 18rem;
+          }
+          #companies .subsidiary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          #companies .portfolio-card,
+          #companies .portfolio-card:nth-child(4),
+          #companies .portfolio-card:nth-child(5) {
+            grid-column: auto;
+          }
+        }
+
+        @media (max-width: 639px) {
+          #companies .portfolio-wrap {
+            width: min(100% - 2rem, 1280px);
+          }
+          #companies .portfolio-heading {
+            margin-bottom: 2.25rem;
+          }
+          #companies .portfolio-title {
+            font-size: clamp(2.45rem, 13vw, 3.5rem);
+          }
+          #companies .subsidiary-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+          }
+          #companies .portfolio-content {
+            padding: 1.35rem 1.25rem 1.3rem;
+          }
+          #companies .portfolio-company {
+            font-size: 1.28rem;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #companies .portfolio-card-link,
+          #companies .portfolio-image,
+          #companies .portfolio-action {
+            transition: none;
+          }
+          #companies .portfolio-card-link:hover,
+          #companies .portfolio-card-link:hover .portfolio-image {
+            transform: none;
+          }
+        }
+      </style>
+
+      <div class="portfolio-wrap relative z-10">
+        <header class="portfolio-heading scroll-reveal">
+          <div>
+            <p class="portfolio-kicker">Portfolio</p>
+            <h2 class="portfolio-title">Our <span>Subsidiaries</span></h2>
+            <p class="portfolio-intro">
+              A diverse ecosystem of companies, each operating with a singular
+              commitment to excellence.
+            </p>
+          </div>
+          <div class="portfolio-heading-rule" aria-hidden="true"></div>
+        </header>
+
+        <div class="subsidiary-grid" aria-label="Olaomegbon Group subsidiaries">
+          <article class="portfolio-card scroll-reveal">
+            <a
+              class="portfolio-card-link"
+              data-category="travel"
+              href="gigantic-tours.html"
+              target="_self"
+              aria-label="Learn more about Gigantic Tours and Guide"
+            >
+              <div class="portfolio-image-wrap">
+                <img
+                  class="portfolio-image"
+                  src="https://res.cloudinary.com/deoqw88yb/image/upload/v1791397948/Gigantic_Tours_Travel_Globe_Logo_ukh2ai.avif"
+                  alt="Tropical coastline representing travel and tourism"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="675"
+                />
+                <span class="portfolio-category"
+                  >Kids' Experiences &amp; Tourism</span
+                >
+              </div>
+              <div class="portfolio-content">
+                <h3 class="portfolio-company">Gigantic Tours &amp; Guide</h3>
+                <p class="portfolio-description">
+                  Premier travel and tourism services across Nigeria and beyond.
+                  Your gateway to unforgettable experiences.
+                </p>
+                <span class="portfolio-action">Learn More</span>
+              </div>
+            </a>
+          </article>
+
+          <article
+            class="portfolio-card scroll-reveal"
+            style="transition-delay: 0.06s"
+          >
+            <a
+              class="portfolio-card-link"
+              data-category="education"
+              href="sel-center.html"
+              target="_self"
+              aria-label="Learn more about SEL Center Amusement Park And Zoo"
+            >
+              <div class="portfolio-image-wrap">
+                <img
+                  class="portfolio-image"
+                  src="https://res.cloudinary.com/deoqw88yb/image/upload/v1791398346/Carnival_Lion_Crest_Poster_kdtbho.avif"
+                  alt="Institutional campus representing learning and development"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="675"
+                />
+                <span class="portfolio-category">Education</span>
+              </div>
+              <div class="portfolio-content">
+                <h3 class="portfolio-company">
+                  SEL Center Amusement Park And Zoo
+                </h3>
+                <p class="portfolio-description">
+                  Education, training, and capacity development solutions.
+                  Empowering minds for tomorrow's challenges.
+                </p>
+                <span class="portfolio-action">Learn More</span>
+              </div>
+            </a>
+          </article>
+
+          <article
+            class="portfolio-card scroll-reveal"
+            style="transition-delay: 0.12s"
+          >
+            <a
+              class="portfolio-card-link"
+              data-category="real-estate"
+              href="october-libra.html"
+              target="_self"
+              aria-label="Learn more about October Libra Building And Property Co"
+            >
+              <div class="portfolio-image-wrap">
+                <img
+                  class="portfolio-image"
+                  src="https://res.cloudinary.com/deoqw88yb/image/upload/v1791398244/October_Libra_Modern_Building_Vision_ylmo0c.avif"
+                  alt="Contemporary property representing real estate development"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="675"
+                />
+                <span class="portfolio-category">Real Estate</span>
+              </div>
+              <div class="portfolio-content">
+                <h3 class="portfolio-company">
+                  October Libra Building And Property Co
+                </h3>
+                <p class="portfolio-description">
+                  Real estate development, property management, and construction
+                  excellence across Nigeria.
+                </p>
+                <span class="portfolio-action">Learn More</span>
+              </div>
+            </a>
+          </article>
+
+          <article
+            class="portfolio-card scroll-reveal"
+            style="transition-delay: 0.18s"
+          >
+            <a
+              class="portfolio-card-link"
+              data-category="investments"
+              href="olaomegbon-ventures.html"
+              target="_self"
+              aria-label="Learn more about Olaomegbon Ventures"
+            >
+              <div class="portfolio-image-wrap">
+                <img
+                  class="portfolio-image"
+                  src="https://res.cloudinary.com/deoqw88yb/image/upload/v1792139393/Olaomegbon_Ventures_Logo_bbp8rq.avif"
+                  alt="Olaomegbon Ventures logo"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="1200"
+                />
+                <span class="portfolio-category">Investments</span>
+              </div>
+              <div class="portfolio-content">
+                <h3 class="portfolio-company">Olaomegbon Ventures</h3>
+                <p class="portfolio-description">
+                  Strategic investments, general trading, and business
+                  development driving economic growth.
+                </p>
+                <span class="portfolio-action">Learn More</span>
+              </div>
+            </a>
+          </article>
+
+          <article
+            class="portfolio-card scroll-reveal"
+            style="transition-delay: 0.24s"
+          >
+            <a
+              class="portfolio-card-link"
+              data-category="legal"
+              href="mainstreet-attorneys.html"
+              target="_self"
+              aria-label="Learn more about Mainstreet Attorneys"
+            >
+              <div class="portfolio-image-wrap">
+                <img
+                  class="portfolio-image"
+                  src="https://res.cloudinary.com/deoqw88yb/image/upload/v1792139393/Mainstreet_Attorneys_Justice_Emblem_jzsh9l.avif"
+                  alt="Mainstreet Attorneys logo"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="1200"
+                />
+                <span class="portfolio-category">Legal Services</span>
+              </div>
+              <div class="portfolio-content">
+                <h3 class="portfolio-company">Mainstreet Attorneys</h3>
+                <p class="portfolio-description">
+                  Legal services, corporate counsel, and litigation support with
+                  integrity and excellence.
+                </p>
+                <span class="portfolio-action">Learn More</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- Stats Section: three balanced, responsive impact cards -->
+    <section
+      id="stats"
+      class="relative overflow-hidden py-20 md:py-28"
+      aria-labelledby="impact-heading"
+    >
+      <style>
+        /* Scoped styles prevent changes to subsidiary and hero cards. */
+        #stats .impact-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(1rem, 2.4vw, 1.75rem);
+          max-width: 1050px;
+          margin-inline: auto;
+        }
+        #stats .impact-card {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-width: 0;
+          min-height: 205px;
+          padding: 2rem 1rem;
+          border: 1px solid rgba(125, 165, 215, 0.23);
+          border-radius: 1.25rem;
+          background: linear-gradient(
+            150deg,
+            rgba(12, 26, 49, 0.97),
+            rgba(3, 9, 22, 0.98)
+          );
+          box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+          transition:
+            border-color 240ms ease,
+            box-shadow 240ms ease,
+            transform 240ms ease,
+            opacity 800ms ease;
+        }
+        #stats .impact-card::before {
+          content: "";
+          position: absolute;
+          inset: 0 0 auto;
+          height: 3px;
+          background: linear-gradient(
+            90deg,
+            transparent 7%,
+            #60a5fa 50%,
+            transparent 93%
+          );
+          opacity: 0.85;
+        }
+        #stats .impact-card::after {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          width: 200px;
+          height: 120px;
+          top: -75px;
+          left: calc(50% - 100px);
+          border-radius: 50%;
+          background: rgba(59, 130, 246, 0.1);
+          filter: blur(38px);
+          pointer-events: none;
+        }
+        #stats .impact-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(96, 165, 250, 0.55);
+          box-shadow: 0 22px 46px rgba(0, 0, 0, 0.32);
+        }
+        #stats .impact-card .stat-number {
+          margin: 0 0 0.9rem;
+          color: #60a5fa;
+          font-family: "Outfit", system-ui, sans-serif;
+          font-size: clamp(3rem, 5vw, 4.25rem);
+          font-weight: 800;
+          line-height: 1;
+          letter-spacing: -0.055em;
+          font-variant-numeric: tabular-nums;
+          transition: transform 240ms ease;
+        }
+        #stats .impact-label {
+          color: #cbd5e1;
+          font-family: "Outfit", system-ui, sans-serif;
+          font-size: 0.77rem;
+          font-weight: 650;
+          letter-spacing: 0.09em;
+          line-height: 1.5;
+          text-align: center;
+          text-transform: uppercase;
+        }
+        @media (max-width: 700px) {
+          #stats .impact-grid {
+            grid-template-columns: 1fr;
+            max-width: 440px;
+          }
+          #stats .impact-card {
+            min-height: 158px;
+            padding: 1.5rem 1rem;
+          }
+          #stats .impact-card .stat-number {
+            font-size: 3.35rem;
+            margin-bottom: 0.55rem;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #stats .impact-card,
+          #stats .impact-card .stat-number {
+            transition: none;
+          }
+        }
+      </style>
+
+      <div
+        class="absolute inset-0 bg-black/45 pointer-events-none"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+        style="
+          background: radial-gradient(
+            ellipse at 50% 15%,
+            rgba(37, 99, 235, 0.11),
+            transparent 65%
+          );
+        "
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-6">
+        <div class="mb-10 text-center md:mb-12 scroll-reveal">
+          <p
+            class="mb-3 text-xs font-heading font-bold uppercase tracking-[.25em] text-blue-400"
+          >
+            By The Numbers
+          </p>
+          <h2
+            id="impact-heading"
+            class="text-4xl font-heading font-bold tracking-tight text-white md:text-5xl"
+          >
+            Our
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600"
+              >Impact</span
+            >
+          </h2>
+        </div>
+
+        <div class="impact-grid">
+          <div class="stat-card impact-card scroll-reveal-scale">
+            <div class="stat-number" data-count="6">6+</div>
+            <p class="impact-label">Operating Companies</p>
+          </div>
+          <div
+            class="stat-card impact-card scroll-reveal-scale"
+            style="transition-delay: 0.1s"
+          >
+            <div class="stat-number" data-count="50">50+</div>
+            <p class="impact-label">Expert Employees</p>
+          </div>
+          <div
+            class="stat-card impact-card scroll-reveal-scale"
+            style="transition-delay: 0.2s"
+          >
+            <div class="stat-number" data-count="15">15+</div>
+            <p class="impact-label">Years of Excellence</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-24 md:py-32 relative overflow-hidden">
+      <!-- Section overlay for readability -->
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
+      <div class="absolute inset-0">
+        <div
+          class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px]"
+        ></div>
+      </div>
+
+      <div
+        class="max-w-4xl mx-auto px-6 text-center relative z-10 scroll-reveal"
+      >
+        <h2
+          class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-8 tracking-tight"
+        >
+          Ready to
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600"
+            >grow</span
+          >
+          with us?
+        </h2>
+        <p
+          class="text-xl text-slate-400 mb-12 leading-relaxed max-w-2xl mx-auto font-light"
+        >
+          From strategic investments to world-class tourism, our doors are open
+          for partnership and excellence.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-5 justify-center">
+          <a
+            href="contact.html"
+            class="btn-primary bg-blue-600 text-white px-12 py-5 rounded-full font-heading font-bold text-lg shadow-2xl shadow-blue-600/30 hover:shadow-blue-600/50 tracking-wide"
+          >
+            Contact Our Group
+          </a>
+          <a
+            href="#companies"
+            class="btn-glass glass-dark text-white px-12 py-5 rounded-full font-heading font-bold text-lg tracking-wide"
+          >
+            View Subsidiaries
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative border-t border-slate-800 py-16">
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+          <div class="md:col-span-2">
+            <div class="flex items-center gap-3 mb-6">
+              <img
+                src="https://res.cloudinary.com/deoqw88yb/image/upload/v1778490756/ChatGPT_Image_May_11_2026_10_07_57_AM_powpnk.avif"
+                alt="Olaomegbon Group"
+                class="h-12 w-auto object-contain"
+                style="filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.4))"
+              />
+              <span
+                class="text-xl font-heading font-bold text-white tracking-wide"
+                >Olaomegbon Group</span
+              >
+            </div>
+            <p class="text-slate-400 leading-relaxed max-w-md">
+              Driving economic evolution through strategic excellence across
+              tourism, education, real estate, entertainment, investments, and
+              legal services.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-white font-heading font-semibold mb-4">
+              Quick Links
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#companies"
+                  class="text-slate-400 hover:text-blue-400 transition-colors text-sm"
+                  >Subsidiaries</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#mission"
+                  class="text-slate-400 hover:text-blue-400 transition-colors text-sm"
+                  >Our Mission</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#ceo-message"
+                  class="text-slate-400 hover:text-blue-400 transition-colors text-sm"
+                  >CEO’s Message</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#stats"
+                  class="text-slate-400 hover:text-blue-400 transition-colors text-sm"
+                  >Impact</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-slate-400 hover:text-blue-400 transition-colors text-sm"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-heading font-semibold mb-4">Contact</h4>
+            <ul class="space-y-3">
+              <li class="text-slate-400 text-sm">Nigeria</li>
+              <li>
+                <a
+                  href="mailto:info@olaomegbon.com"
+                  class="text-slate-400 hover:text-blue-400 transition-colors text-sm"
+                  >info@olaomegbon.com</a
+                >
+              </li>
+              <li class="flex gap-4 mt-4">
+                <a
+                  href="#"
+                  class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition-all"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="text-slate-500 text-sm">
+            2024 Olaomegbon Group. All rights reserved.
+          </p>
+          <div class="flex gap-6">
+            <a
+              href="#"
+              class="text-slate-500 hover:text-blue-400 transition-colors text-sm"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-slate-500 hover:text-blue-400 transition-colors text-sm"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // ===== SCROLL REVEAL =====
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(
+          ".scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale",
+        )
+        .forEach((el) => {
+          observer.observe(el);
+        });
+
+      // ===== NAVBAR SCROLL EFFECT =====
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // ===== PROGRESS BAR =====
+      const progressBar = document.getElementById("progressBar");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.pageYOffset;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = scrollPercent + "%";
+      });
+
+      // ===== PARTICLES =====
+      function createParticles() {
+        const container = document.getElementById("particles");
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+
+          const size = Math.random() * 4 + 2;
+          const left = Math.random() * 100;
+          const duration = Math.random() * 15 + 10;
+          const delay = Math.random() * 10;
+
+          particle.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${left}%;
+            animation-duration: ${duration}s;
+            animation-delay: ${delay}s;
+            background: rgba(59, 130, 246, ${Math.random() * 0.3 + 0.1});
+          `;
+
+          container.appendChild(particle);
+        }
+      }
+
+      createParticles();
+
+      // ===== CURSOR GLOW =====
+      const cursorGlow = document.getElementById("cursorGlow");
+      let mouseX = 0,
+        mouseY = 0;
+      let glowX = 0,
+        glowY = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateCursor() {
+        glowX += (mouseX - glowX) * 0.1;
+        glowY += (mouseY - glowY) * 0.1;
+
+        cursorGlow.style.left = glowX + "px";
+        cursorGlow.style.top = glowY + "px";
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      if (window.innerWidth > 1024) {
+        animateCursor();
+      }
+
+      // ===== COUNTER ANIMATION =====
+      function animateCounter(element) {
+        const target = parseInt(element.getAttribute("data-count"));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            element.textContent =
+              target >= 1000 ? target / 1000 + "k+" : target + "+";
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current);
+          }
+        }, 16);
+      }
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const counters = entry.target.querySelectorAll(".stat-number");
+              counters.forEach((counter) => animateCounter(counter));
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      document.querySelectorAll("#stats").forEach((section) => {
+        counterObserver.observe(section);
+      });
+
+      // ===== MOBILE MENU =====
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      hamburgerBtn.addEventListener("click", () => {
+        hamburgerBtn.classList.toggle("active");
+        mobileMenu.classList.toggle("open");
+        document.body.style.overflow = mobileMenu.classList.contains("open")
+          ? "hidden"
+          : "";
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburgerBtn.classList.remove("active");
+          mobileMenu.classList.remove("open");
+          document.body.style.overflow = "";
+        });
+      });
+
+      // ===== SMOOTH SCROLL =====
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // ===== BACKGROUND PARALLAX =====
+      // Subtle parallax on the global background for depth
+      const bgLayer = document.querySelector(".fixed.inset-0.z-0");
+      window.addEventListener("scroll", () => {
+        if (bgLayer) {
+          const scrolled = window.pageYOffset;
+          bgLayer.style.transform = `translateY(${scrolled * 0.05}px)`;
+        }
+      });
+    </script>
+    <script>
+      // Reveal each part once, as it comes into view on smaller screens.
+      (() => {
+        const section = document.getElementById("ceo-message");
+        if (
+          !section ||
+          !window.IntersectionObserver ||
+          !Element.prototype.animate
+        )
+          return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (reduced.matches) return;
+
+        const reveal = new IntersectionObserver((entries) => {
+          let delay = 0;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const item = entry.target;
+            reveal.unobserve(item);
+            if (reduced.matches) continue;
+
+            const portrait = item.matches("figure");
+            item.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: portrait
+                    ? "translateY(18px) scale(.96)"
+                    : "translateY(16px)",
+                },
+                { opacity: 1, transform: "none" },
+              ],
+              {
+                duration: portrait ? 850 : 620,
+                easing: "cubic-bezier(.2,.75,.25,1)",
+                delay,
+                fill: "backwards",
+              },
+            );
+            delay += 95;
+          }
+        });
+        section
+          .querySelectorAll("[data-ceo-reveal]")
+          .forEach((item) => reveal.observe(item));
+      })();
+    </script>
+  </body>
+</html>

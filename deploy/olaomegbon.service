@@ -1,0 +1,24 @@
+[Unit]
+Description=Olaomegbon website
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/olaomegbon
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/olaomegbon/.env
+ExecStart=/usr/bin/node /var/www/olaomegbon/server.js
+Restart=on-failure
+RestartSec=3
+
+# Limit filesystem access while allowing persistent gallery writes.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/olaomegbon
+
+[Install]
+WantedBy=multi-user.target

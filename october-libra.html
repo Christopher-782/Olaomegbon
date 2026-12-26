@@ -1,0 +1,2367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="October Libra Building & Property Co. Ltd. delivers building construction, renovation, architectural design, project management and property development solutions in Nigeria."
+    />
+    <title>
+      October Libra Building & Property Co. Ltd. | Construction & Property
+      Development
+    </title>
+    <link
+      rel="icon"
+      href="https://res.cloudinary.com/deoqw88yb/image/upload/v1778671502/ChatGPT_Image_May_13_2026_12_15_01_PM_sdlbgj.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                navy: "#071A70",
+                blue: "#102B9B",
+                dark: "#050B2E",
+                ink: "#151923",
+                grey: "#6B7280",
+                soft: "#F4F6FA",
+                line: "#D9DDE7",
+              },
+            },
+            fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+            boxShadow: {
+              soft: "0 18px 50px rgba(5,11,46,.08)",
+              card: "0 12px 32px rgba(7,26,112,.10)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --navy: #071a70;
+        --blue: #102b9b;
+        --dark: #050b2e;
+        --ink: #151923;
+        --grey: #6b7280;
+        --soft: #f4f6fa;
+        --line: #d9dde7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--ink);
+        background: #fff;
+        overflow-x: hidden;
+      }
+      ::selection {
+        background: #102b9b;
+        color: #fff;
+      }
+      .container-site {
+        width: min(1240px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+      .top-pattern {
+        background-image: radial-gradient(
+          rgba(16, 43, 155, 0.16) 1.2px,
+          transparent 1.2px
+        );
+        background-size: 10px 10px;
+      }
+      .hero-grid {
+        background-image:
+          linear-gradient(rgba(16, 43, 155, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 43, 155, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -16px;
+        width: 0;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--blue);
+        transition: 0.3s;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover:after,
+      .nav-link.active:after {
+        width: 32px;
+      }
+      .nav-link.active {
+        color: var(--navy);
+      }
+      .arrow-move i {
+        transition: transform 0.25s;
+      }
+      .arrow-move:hover i {
+        transform: translateX(5px);
+      }
+      .service-quick {
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .service-quick:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-3px);
+      }
+      .image-zoom {
+        overflow: hidden;
+      }
+      .image-zoom img {
+        transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .image-zoom:hover img {
+        transform: scale(1.055);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .project-track,
+      .property-track,
+      .testimonial-track,
+      .gallery-track {
+        display: flex;
+        transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        will-change: transform;
+      }
+      .project-card {
+        flex: 0 0 calc(25% - 18px);
+      }
+      .property-card {
+        flex: 0 0 calc(33.333% - 16px);
+      }
+      .testimonial-card {
+        flex: 0 0 100%;
+      }
+      .project-card,
+      .property-card {
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .project-card:hover,
+      .property-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px rgba(7, 26, 112, 0.13);
+      }
+      .stat-number {
+        font-variant-numeric: tabular-nums;
+      }
+      .modal {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+      .modal.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-panel {
+        transform: translateY(20px) scale(0.98);
+        transition: transform 0.3s;
+      }
+      .modal.open .modal-panel {
+        transform: none;
+      }
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .mobile-menu.open {
+        max-height: 520px;
+      }
+
+      .project-gallery-section {
+        background:
+          radial-gradient(
+            circle at 8% 12%,
+            rgba(16, 43, 155, 0.055),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 92% 88%,
+            rgba(7, 26, 112, 0.045),
+            transparent 24%
+          ),
+          #f8f9fc;
+      }
+      .gallery-mosaic-stack {
+        display: grid;
+        gap: 18px;
+      }
+      .project-gallery-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr);
+        grid-template-rows: repeat(6, minmax(0, 1fr));
+        gap: 16px;
+        height: 620px;
+        min-height: 0;
+      }
+      .portfolio-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        border: 1px solid rgba(7, 26, 112, 0.08);
+        background: #dfe4ef;
+        box-shadow: 0 18px 42px rgba(5, 11, 46, 0.1);
+        isolation: isolate;
+        cursor: pointer;
+        min-height: 300px;
+        text-align: left;
+      }
+      .project-gallery-grid .portfolio-card {
+        min-height: 0;
+      }
+      .project-gallery-grid .portfolio-card:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / 7;
+      }
+      .project-gallery-grid[data-count="4"] .portfolio-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / 3;
+      }
+      .project-gallery-grid[data-count="4"] .portfolio-card:nth-child(3) {
+        grid-column: 2;
+        grid-row: 3 / 5;
+      }
+      .project-gallery-grid[data-count="4"] .portfolio-card:nth-child(4) {
+        grid-column: 2;
+        grid-row: 5 / 7;
+      }
+      .project-gallery-grid[data-count="3"] .portfolio-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / 4;
+      }
+      .project-gallery-grid[data-count="3"] .portfolio-card:nth-child(3) {
+        grid-column: 2;
+        grid-row: 4 / 7;
+      }
+      .project-gallery-grid[data-count="2"] .portfolio-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / 7;
+      }
+      .project-gallery-grid[data-count="1"] .portfolio-card:nth-child(1) {
+        grid-column: 1 / -1;
+        grid-row: 1 / 7;
+      }
+      .project-gallery-grid .portfolio-card:not(:first-child) .portfolio-card-content {
+        padding: 15px 16px;
+      }
+      .project-gallery-grid .portfolio-card:not(:first-child) .portfolio-description {
+        display: none;
+      }
+      .project-gallery-grid .portfolio-card:not(:first-child) .portfolio-title {
+        font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+      }
+      .project-gallery-grid .portfolio-card:not(:first-child) .portfolio-category {
+        padding: 6px 10px;
+        font-size: 9px;
+      }
+      .project-gallery-grid .portfolio-card:not(:first-child) .portfolio-arrow {
+        width: 38px;
+        height: 38px;
+      }
+      .portfolio-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .portfolio-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 11, 46, 0.05) 24%,
+          rgba(5, 11, 46, 0.82) 100%
+        );
+        transition: background 0.35s ease;
+      }
+      .portfolio-card:hover img {
+        transform: scale(1.055);
+      }
+      .portfolio-card:hover::after {
+        background: linear-gradient(
+          180deg,
+          rgba(5, 11, 46, 0.02) 18%,
+          rgba(5, 11, 46, 0.9) 100%
+        );
+      }
+      .portfolio-card-content {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px;
+        color: #fff;
+      }
+      .portfolio-category {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.58);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 8px 12px;
+        color: var(--dark);
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        backdrop-filter: blur(12px);
+      }
+      .portfolio-meta {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .portfolio-number {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      .portfolio-number::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+      .portfolio-title {
+        font-size: clamp(1.15rem, 2vw, 1.85rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .portfolio-description {
+        margin-top: 5px;
+        max-width: 420px;
+        font-size: 11px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .portfolio-arrow {
+        flex: 0 0 auto;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 999px;
+        background: #fff;
+        color: var(--navy);
+        box-shadow: 0 10px 26px rgba(5, 11, 46, 0.18);
+        transition:
+          transform 0.3s ease,
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+      .portfolio-card:hover .portfolio-arrow {
+        transform: translateX(4px);
+        background: var(--blue);
+        color: #fff;
+      }
+      .project-gallery-grid[data-count="1"] {
+        height: 520px;
+      }
+      .gallery-control-panel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+      .gallery-project-control {
+        min-width: min(100%, 250px);
+      }
+      .gallery-project-label {
+        display: block;
+        margin: 0 0 7px 4px;
+        color: var(--grey);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .gallery-project-select-wrap {
+        position: relative;
+      }
+      .gallery-project-select {
+        width: 100%;
+        min-height: 42px;
+        appearance: none;
+        border: 1px solid #d7ddea;
+        border-radius: 999px;
+        background: #fff;
+        padding: 0 42px 0 17px;
+        color: var(--dark);
+        font-size: 12px;
+        font-weight: 800;
+        outline: none;
+        box-shadow: 0 6px 18px rgba(7, 26, 112, 0.05);
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .gallery-project-select:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(16, 43, 155, 0.08);
+      }
+      .gallery-project-select-icon {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        pointer-events: none;
+        transform: translateY(-50%);
+        color: var(--navy);
+        font-size: 10px;
+      }
+      .gallery-project-filters {
+        display: flex;
+        gap: 9px;
+        margin-top: 28px;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(7, 26, 112, 0.2) transparent;
+      }
+      .gallery-project-filter {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        border: 1px solid #d7ddea;
+        border-radius: 999px;
+        background: #fff;
+        padding: 0 16px;
+        color: var(--dark);
+        font-size: 11px;
+        font-weight: 800;
+        box-shadow: 0 5px 15px rgba(7, 26, 112, 0.04);
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .gallery-project-filter:hover {
+        transform: translateY(-1px);
+        border-color: rgba(7, 26, 112, 0.35);
+      }
+      .gallery-project-filter.is-active {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: #fff;
+      }
+      .gallery-project-filter-count {
+        display: inline-grid;
+        min-width: 22px;
+        height: 22px;
+        place-items: center;
+        border-radius: 999px;
+        background: var(--soft);
+        padding: 0 6px;
+        color: var(--navy);
+        font-size: 9px;
+      }
+      .gallery-project-filter.is-active .gallery-project-filter-count {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
+      .gallery-groups {
+        display: grid;
+        gap: 42px;
+        margin-top: 16px;
+      }
+      .gallery-project-group {
+        scroll-margin-top: 120px;
+      }
+      .gallery-project-group-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .gallery-project-group-title {
+        color: var(--dark);
+        font-size: clamp(1.15rem, 2vw, 1.55rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      .gallery-project-group-location {
+        margin-top: 4px;
+        color: var(--grey);
+        font-size: 11px;
+      }
+      .gallery-project-group-count {
+        border: 1px solid rgba(7, 26, 112, 0.11);
+        border-radius: 999px;
+        background: #fff;
+        padding: 7px 11px;
+        color: var(--navy);
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .gallery-project-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
+        color: var(--grey);
+        font-size: 11px;
+      }
+      .gallery-project-summary strong {
+        color: var(--navy);
+      }
+      .portfolio-project-name {
+        display: block;
+        margin-bottom: 4px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .gallery-filter {
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+      .gallery-filter:hover {
+        transform: translateY(-1px);
+      }
+      .gallery-filter.is-active {
+        border-color: var(--navy);
+        background: var(--navy);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(7, 26, 112, 0.16);
+      }
+      .gallery-empty {
+        grid-column: 1 / -1;
+        display: grid;
+        min-height: 300px;
+        place-items: center;
+        border: 1px dashed var(--line);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--grey);
+        font-size: 13px;
+      }
+      .lightbox {
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+      }
+      .lightbox.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          #eef1f7 25%,
+          #f8f9fc 37%,
+          #eef1f7 63%
+        );
+        background-size: 400% 100%;
+        animation: skeleton 1.4s ease infinite;
+      }
+      @keyframes skeleton {
+        0% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0 50%;
+        }
+      }
+      @media (max-width: 1023px) {
+        .project-card {
+          flex-basis: calc(50% - 12px);
+        }
+        .property-card {
+          flex-basis: calc(50% - 12px);
+        }
+        .project-gallery-grid {
+          grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr);
+          height: 560px;
+        }
+      }
+      @media (max-width: 767px) {
+        .container-site {
+          width: min(100% - 28px, 1240px);
+        }
+        .project-card,
+        .property-card {
+          flex-basis: 86%;
+        }
+        .project-gallery-grid,
+        .project-gallery-grid[data-count="1"],
+        .project-gallery-grid[data-count="2"],
+        .project-gallery-grid[data-count="3"],
+        .project-gallery-grid[data-count="4"] {
+          display: grid;
+          grid-template-columns: 1fr;
+          grid-template-rows: none;
+          height: auto;
+          min-height: 0;
+        }
+        .project-gallery-grid .portfolio-card,
+        .project-gallery-grid .portfolio-card:nth-child(1),
+        .project-gallery-grid .portfolio-card:nth-child(2),
+        .project-gallery-grid .portfolio-card:nth-child(3),
+        .project-gallery-grid .portfolio-card:nth-child(4),
+        .project-gallery-grid[data-count="1"] .portfolio-card,
+        .project-gallery-grid[data-count="2"] .portfolio-card,
+        .project-gallery-grid[data-count="3"] .portfolio-card,
+        .project-gallery-grid[data-count="4"] .portfolio-card {
+          grid-column: 1 / -1;
+          grid-row: auto;
+          min-height: 260px;
+        }
+        .project-gallery-grid .portfolio-card:nth-child(1) {
+          min-height: 390px;
+        }
+        .project-gallery-grid .portfolio-card:not(:first-child) .portfolio-description {
+          display: block;
+        }
+        .gallery-control-panel {
+          justify-content: flex-start;
+        }
+        .gallery-project-control {
+          width: 100%;
+        }
+        .portfolio-card-content {
+          padding: 16px;
+        }
+        .portfolio-arrow {
+          width: 42px;
+          height: 42px;
+        }
+        .nav-link:after {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-brand-navy text-white text-[12px]">
+      <div
+        class="container-site flex min-h-10 items-center justify-between gap-4 py-2"
+      >
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-white/90">
+          <a href="tel:+2348164364517" class="hover:text-white"
+            ><i class="fa-solid fa-phone mr-2"></i>+234 816 436 4517</a
+          >
+          <a
+            href="mailto:info@octoberlibrabuilding.com"
+            class="hidden sm:block hover:text-white"
+            ><i class="fa-regular fa-envelope mr-2"></i
+            >info@octoberlibrabuilding.com</a
+          >
+          <span class="hidden lg:block"
+            ><i class="fa-solid fa-location-dot mr-2"></i>134 Akowonjo Road,
+            Egbeda, Lagos.</span
+          >
+        </div>
+        <div class="flex gap-3 text-white/80">
+          <a href="#" aria-label="Facebook"
+            ><i class="fa-brands fa-facebook-f"></i></a
+          ><a href="#" aria-label="Instagram"
+            ><i class="fa-brands fa-instagram"></i></a
+          ><a href="#" aria-label="LinkedIn"
+            ><i class="fa-brands fa-linkedin-in"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <header
+      id="siteHeader"
+      class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl"
+    >
+      <div
+        class="container-site flex h-[86px] items-center justify-between gap-8"
+      >
+        <a href="index.html" class="flex items-center gap-3 min-w-max">
+          <img
+            src="https://res.cloudinary.com/deoqw88yb/image/upload/v1778671502/ChatGPT_Image_May_13_2026_12_15_01_PM_sdlbgj.png"
+            alt="October Libra logo"
+            class="h-12 w-12 object-contain"
+          />
+          <div class="leading-tight">
+            <div class="font-extrabold text-[17px] text-brand-navy">
+              October Libra
+            </div>
+            <div class="text-[10px] font-semibold text-brand-ink">
+              Building & Property Co. Ltd.
+            </div>
+          </div>
+        </a>
+        <nav
+          class="hidden lg:flex items-center gap-8 text-[13px] font-semibold"
+        >
+          <a class="nav-link active" href="#home">Home</a
+          ><a class="nav-link" href="#about">About Us</a>
+          <div class="relative group">
+            <button class="nav-link flex items-center gap-2">
+              Services <i class="fa-solid fa-chevron-down text-[9px]"></i>
+            </button>
+            <div
+              class="invisible absolute left-1/2 top-9 w-64 -translate-x-1/2 translate-y-2 rounded-2xl border border-slate-100 bg-white p-2 opacity-0 shadow-soft transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
+            >
+              <a
+                class="block rounded-xl px-4 py-3 hover:bg-brand-soft"
+                href="#services"
+                >Building Construction</a
+              ><a
+                class="block rounded-xl px-4 py-3 hover:bg-brand-soft"
+                href="#services"
+                >Renovation & Remodeling</a
+              ><a
+                class="block rounded-xl px-4 py-3 hover:bg-brand-soft"
+                href="#services"
+                >Architectural Design</a
+              ><a
+                class="block rounded-xl px-4 py-3 hover:bg-brand-soft"
+                href="#services"
+                >Project Management</a
+              >
+            </div>
+          </div>
+          <a class="nav-link" href="#projects">Projects</a
+          ><a class="nav-link" href="#properties">Properties</a
+          ><a class="nav-link" href="#gallery">Gallery</a
+          ><a class="nav-link" href="#contact">Contact Us</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button
+            data-quote
+            class="arrow-move hidden sm:flex items-center gap-3 rounded-lg bg-brand-navy px-5 py-3 text-[13px] font-bold text-white shadow-card hover:bg-brand-blue"
+          >
+            Get A Quote <i class="fa-solid fa-arrow-right"></i></button
+          ><button
+            id="menuBtn"
+            class="grid h-11 w-11 place-items-center rounded-lg border border-slate-200 text-brand-navy lg:hidden"
+            aria-label="Open menu"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <div
+        id="mobileMenu"
+        class="mobile-menu border-t border-slate-100 bg-white lg:hidden"
+      >
+        <div
+          class="container-site flex flex-col gap-1 py-4 text-sm font-semibold"
+        >
+          <a class="rounded-lg px-3 py-3 hover:bg-brand-soft" href="#home"
+            >Home</a
+          ><a class="rounded-lg px-3 py-3 hover:bg-brand-soft" href="#about"
+            >About Us</a
+          ><a class="rounded-lg px-3 py-3 hover:bg-brand-soft" href="#services"
+            >Services</a
+          ><a class="rounded-lg px-3 py-3 hover:bg-brand-soft" href="#projects"
+            >Projects</a
+          ><a
+            class="rounded-lg px-3 py-3 hover:bg-brand-soft"
+            href="#properties"
+            >Properties</a
+          ><a class="rounded-lg px-3 py-3 hover:bg-brand-soft" href="#gallery"
+            >Gallery</a
+          ><a class="rounded-lg px-3 py-3 hover:bg-brand-soft" href="#contact"
+            >Contact Us</a
+          ><button
+            data-quote
+            class="mt-2 rounded-lg bg-brand-navy px-4 py-3 text-left text-white"
+          >
+            Get A Quote
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="relative overflow-hidden bg-white hero-grid">
+        <div
+          class="pointer-events-none absolute -right-40 top-0 h-[620px] w-[620px] rounded-full bg-brand-blue/[.05]"
+        ></div>
+        <div
+          class="container-site grid min-h-[610px] items-center gap-10 py-14 lg:grid-cols-[.88fr_1.12fr] lg:py-8"
+        >
+          <div class="relative z-10 max-w-[560px] reveal">
+            <p
+              class="mb-4 text-xs font-extrabold uppercase tracking-[.08em] text-brand-blue"
+            >
+              Welcome to October Libra
+            </p>
+            <h1
+              class="text-[44px] font-extrabold leading-[.99] tracking-[-.04em] text-brand-ink sm:text-[58px] lg:text-[68px]"
+            >
+              WE BUILD<br />STRUCTURES,<br /><span class="text-brand-navy"
+                >WE BUILD<br />TRUST.</span
+              >
+            </h1>
+            <div class="my-6 h-[3px] w-14 bg-brand-blue"></div>
+            <p class="max-w-lg text-[16px] leading-7 text-brand-grey">
+              Building exceptional spaces through quality construction,
+              innovative design and professional project management.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <a
+                href="#services"
+                class="arrow-move flex items-center gap-5 rounded-lg bg-brand-navy px-6 py-4 text-[13px] font-bold text-white shadow-card hover:bg-brand-blue"
+                >Explore Our Services <i class="fa-solid fa-arrow-right"></i></a
+              ><button
+                id="videoBtn"
+                class="group flex items-center gap-3 text-left"
+              >
+                <span
+                  class="grid h-11 w-11 place-items-center rounded-full border border-brand-blue text-brand-blue transition group-hover:bg-brand-blue group-hover:text-white"
+                  ><i class="fa-solid fa-play text-xs"></i></span
+                ><span
+                  ><strong class="block text-xs">Watch Our Video</strong
+                  ><small class="text-brand-grey">See how we build</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="relative min-h-[430px] reveal lg:min-h-[590px]">
+            <div
+              class="absolute inset-0 -right-[18vw] overflow-hidden rounded-bl-[90px] lg:rounded-bl-[160px]"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=88"
+                alt="Modern multi-storey building"
+                class="h-full w-full object-cover"
+              />
+              <div
+                class="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white via-white/80 to-transparent"
+              ></div>
+            </div>
+            <div
+              class="absolute right-0 top-0 h-full w-16 skew-x-[-18deg] bg-brand-navy/95 lg:right-[-2vw] lg:w-24"
+            ></div>
+            <div
+              class="absolute bottom-12 right-1 rounded-xl bg-brand-blue p-5 text-white shadow-soft sm:w-[270px] lg:right-4"
+            >
+              <div class="flex gap-4">
+                <span
+                  class="grid h-12 w-12 flex-none place-items-center rounded-full border border-white/25 text-xl"
+                  ><i class="fa-solid fa-helmet-safety"></i
+                ></span>
+                <div>
+                  <div class="text-sm font-extrabold">
+                    Safe. Reliable. Durable.
+                  </div>
+                  <p class="mt-1 text-xs leading-5 text-white/80">
+                    Building spaces that inspire and last.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-site relative z-20 -mb-12 lg:-mt-14">
+          <div
+            id="services"
+            class="grid overflow-hidden rounded-xl bg-gradient-to-r from-brand-navy to-brand-blue text-white shadow-soft md:grid-cols-2 lg:grid-cols-4"
+          >
+            <a
+              href="#contact"
+              class="service-quick flex gap-4 border-b border-white/15 p-6 md:border-r lg:border-b-0"
+              ><i class="fa-regular fa-building mt-1 text-3xl"></i>
+              <div>
+                <h3 class="font-bold">Building Construction</h3>
+                <p class="mt-2 text-xs leading-5 text-white/75">
+                  Quality construction built to last.
+                </p>
+              </div></a
+            >
+            <a
+              href="#contact"
+              class="service-quick flex gap-4 border-b border-white/15 p-6 lg:border-b-0 lg:border-r"
+              ><i class="fa-solid fa-house-chimney mt-1 text-3xl"></i>
+              <div>
+                <h3 class="font-bold">Renovation & Remodeling</h3>
+                <p class="mt-2 text-xs leading-5 text-white/75">
+                  Transforming spaces with excellence.
+                </p>
+              </div></a
+            >
+            <a
+              href="#contact"
+              class="service-quick flex gap-4 border-b border-white/15 p-6 md:border-r md:border-b-0"
+              ><i class="fa-solid fa-pen-ruler mt-1 text-3xl"></i>
+              <div>
+                <h3 class="font-bold">Architectural Design</h3>
+                <p class="mt-2 text-xs leading-5 text-white/75">
+                  Innovative designs for modern living.
+                </p>
+              </div></a
+            >
+            <a href="#contact" class="service-quick flex gap-4 p-6"
+              ><i class="fa-solid fa-user-gear mt-1 text-3xl"></i>
+              <div>
+                <h3 class="font-bold">Project Management</h3>
+                <p class="mt-2 text-xs leading-5 text-white/75">
+                  Efficient planning. Successful delivery.
+                </p>
+              </div></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="pt-28 pb-20 sm:pt-32">
+        <div
+          class="container-site grid items-center gap-12 lg:grid-cols-[.82fr_1.18fr]"
+        >
+          <div class="reveal">
+            <p
+              class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blue"
+            >
+              About Us
+            </p>
+            <h2
+              class="mt-4 text-3xl font-extrabold tracking-[-.03em] sm:text-4xl"
+            >
+              Building the Future,<br />Restoring the
+              <span class="text-brand-blue">Past</span>
+            </h2>
+            <div class="mt-5 h-0.5 w-10 bg-brand-blue"></div>
+            <p class="mt-6 text-sm leading-7 text-brand-grey">
+              October Libra Building & Property Co. Ltd. is a construction and
+              property development company committed to delivering exceptional
+              building solutions.
+            </p>
+            <p class="mt-4 text-sm leading-7 text-brand-grey">
+              We combine expertise, innovation and integrity to create safe,
+              functional and beautiful spaces that stand the test of time.
+            </p>
+            <a
+              href="about.html"
+              class="arrow-move mt-7 inline-flex items-center gap-5 rounded-lg bg-brand-navy px-5 py-3 text-xs font-bold text-white hover:bg-brand-blue"
+              >Read More About Us <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </div>
+          <div class="relative min-h-[400px] reveal sm:min-h-[500px]">
+            <div
+              class="absolute left-0 top-0 h-[86%] w-[65%] overflow-hidden rounded-2xl image-zoom shadow-card"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1000&q=85"
+                alt="Construction project"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div
+              class="absolute right-0 top-10 h-[45%] w-[42%] overflow-hidden rounded-2xl border-4 border-white image-zoom shadow-card"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=85"
+                alt="Completed residence"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div
+              class="absolute bottom-0 right-2 h-[42%] w-[44%] overflow-hidden rounded-2xl border-4 border-white image-zoom shadow-card"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=85"
+                alt="Engineers reviewing plans"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div
+              class="top-pattern absolute -right-5 -top-4 h-24 w-24 opacity-80"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="bg-brand-soft py-20">
+        <div class="container-site">
+          <div
+            class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
+          >
+            <div>
+              <p
+                class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blue"
+              >
+                Our Projects
+              </p>
+              <h2 class="mt-2 text-3xl font-extrabold tracking-[-.03em]">
+                Featured Projects
+              </h2>
+            </div>
+            <a
+              href="#gallery"
+              class="arrow-move inline-flex items-center gap-4 self-start rounded-lg bg-white px-5 py-3 text-xs font-bold text-brand-navy shadow-sm"
+              >View All Projects <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </div>
+          <div class="relative overflow-hidden">
+            <div id="projectTrack" class="project-track gap-6"></div>
+            <button
+              id="projectPrev"
+              class="absolute left-0 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white text-brand-navy shadow-card"
+            >
+              <i class="fa-solid fa-arrow-left"></i></button
+            ><button
+              id="projectNext"
+              class="absolute right-0 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white text-brand-navy shadow-card"
+            >
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div id="projectDots" class="mt-7 flex justify-center gap-2"></div>
+        </div>
+      </section>
+
+      <section class="py-8">
+        <div
+          class="container-site grid overflow-hidden rounded-xl bg-gradient-to-r from-brand-navy to-brand-blue text-white shadow-soft sm:grid-cols-2 lg:grid-cols-4"
+          id="statsGrid"
+        >
+          <div
+            class="flex items-center justify-center gap-4 border-b border-white/15 p-6 sm:border-r lg:border-b-0"
+          >
+            <i class="fa-solid fa-building-circle-check text-3xl"></i>
+            <div>
+              <div
+                class="stat-number text-3xl font-extrabold"
+                data-key="projectsCompleted"
+                data-default="120"
+              >
+                0+
+              </div>
+              <div class="text-[10px] uppercase text-white/75">
+                Projects Completed
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex items-center justify-center gap-4 border-b border-white/15 p-6 lg:border-r lg:border-b-0"
+          >
+            <i class="fa-solid fa-people-group text-3xl"></i>
+            <div>
+              <div
+                class="stat-number text-3xl font-extrabold"
+                data-key="happyClients"
+                data-default="85"
+              >
+                0+
+              </div>
+              <div class="text-[10px] uppercase text-white/75">
+                Happy Clients
+              </div>
+            </div>
+          </div>
+          <div
+            class="flex items-center justify-center gap-4 border-b border-white/15 p-6 sm:border-r sm:border-b-0"
+          >
+            <i class="fa-solid fa-helmet-safety text-3xl"></i>
+            <div>
+              <div
+                class="stat-number text-3xl font-extrabold"
+                data-key="yearsExperience"
+                data-default="10"
+              >
+                0+
+              </div>
+              <div class="text-[10px] uppercase text-white/75">
+                Years Experience
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-4 p-6">
+            <i class="fa-solid fa-award text-3xl"></i>
+            <div>
+              <div
+                class="stat-number text-3xl font-extrabold"
+                data-key="qualityCommitment"
+                data-default="100"
+              >
+                0%
+              </div>
+              <div class="text-[10px] uppercase text-white/75">
+                Quality Commitment
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="properties" class="py-20">
+        <div class="container-site">
+          <div
+            class="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <div>
+              <p
+                class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blue"
+              >
+                Properties
+              </p>
+              <h2 class="mt-2 text-3xl font-extrabold tracking-[-.03em]">
+                Available Properties
+              </h2>
+              <p class="mt-3 max-w-xl text-sm text-brand-grey">
+                Explore selected residential and investment opportunities.
+                Listings can be managed from the website API/admin system.
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <button
+                id="propertyPrev"
+                class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-brand-navy"
+              >
+                <i class="fa-solid fa-arrow-left"></i></button
+              ><button
+                id="propertyNext"
+                class="grid h-10 w-10 place-items-center rounded-full bg-brand-navy text-white"
+              >
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-hidden">
+            <div id="propertyTrack" class="property-track gap-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="project-gallery-section py-20">
+        <div class="container-site">
+          <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div class="max-w-2xl reveal">
+              <div class="flex items-center gap-3">
+                <span class="h-[2px] w-10 rounded-full bg-brand-blue"></span>
+                <p
+                  class="text-[10px] font-extrabold uppercase tracking-[.3em] text-brand-blue"
+                >
+                  Our Work
+                </p>
+              </div>
+              <h2
+                class="mt-4 text-4xl font-extrabold tracking-[-.045em] text-brand-ink sm:text-5xl"
+              >
+                Project Gallery
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-7 text-brand-grey">
+                Selected exterior and interior views from our recent building
+                and property work.
+              </p>
+            </div>
+
+            <div class="gallery-control-panel">
+              <div class="gallery-project-control">
+                <label for="galleryProjectSelect" class="gallery-project-label"
+                  >Choose project</label
+                >
+                <div class="gallery-project-select-wrap">
+                  <select
+                    id="galleryProjectSelect"
+                    class="gallery-project-select"
+                    aria-label="Choose project by name"
+                  >
+                    <option value="">Loading projects...</option>
+                  </select>
+                  <i
+                    class="fa-solid fa-chevron-down gallery-project-select-icon"
+                    aria-hidden="true"
+                  ></i>
+                </div>
+              </div>
+              <div id="galleryFilters" class="flex flex-wrap gap-2" aria-label="Filter photos by view">
+                <button
+                  type="button"
+                  data-gallery-filter="all"
+                  class="gallery-filter is-active rounded-full border border-brand-navy px-5 py-2.5 text-xs font-extrabold"
+                >
+                  All views
+                </button>
+                <button
+                  type="button"
+                  data-gallery-filter="exterior"
+                  class="gallery-filter rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-extrabold text-brand-ink"
+                >
+                  Exterior
+                </button>
+                <button
+                  type="button"
+                  data-gallery-filter="interior"
+                  class="gallery-filter rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-extrabold text-brand-ink"
+                >
+                  Interior
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="galleryProjectFilters"
+            class="gallery-project-filters"
+            aria-label="Filter gallery by project"
+          ></div>
+
+          <div class="gallery-project-summary">
+            <p id="galleryProjectSummary">Choose a project to view its gallery</p>
+            <span id="galleryImageCount">0 photos</span>
+          </div>
+
+          <div id="galleryGroups" class="gallery-groups"></div>
+
+          <div
+            class="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div class="hidden h-px flex-1 bg-slate-200 sm:block"></div>
+            <a
+              href="#projects"
+              class="arrow-move inline-flex items-center justify-center gap-5 rounded-full bg-brand-navy px-7 py-3.5 text-xs font-extrabold text-white shadow-card"
+            >
+              View Featured Projects
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <p
+              class="text-[9px] font-extrabold uppercase tracking-[.25em] text-brand-grey sm:max-w-[180px]"
+            >
+              Built with quality. Designed to last.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20">
+        <div class="container-site grid gap-12 lg:grid-cols-[1.4fr_.6fr]">
+          <div class="reveal">
+            <p
+              class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blue"
+            >
+              Why Choose Us
+            </p>
+            <h2 class="mt-3 text-3xl font-extrabold">
+              We Deliver <span class="text-brand-blue">Excellence</span>
+            </h2>
+            <p class="mt-4 max-w-lg text-sm leading-7 text-brand-grey">
+              We are committed to quality, safety and customer satisfaction in
+              every project we undertake.
+            </p>
+            <div class="mt-9 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              <div>
+                <i
+                  class="fa-solid fa-shield-halved text-3xl text-brand-blue"
+                ></i>
+                <h3 class="mt-4 text-sm font-extrabold">Quality Assurance</h3>
+                <p class="mt-2 text-xs leading-6 text-brand-grey">
+                  We use quality materials and proven construction practices.
+                </p>
+              </div>
+              <div>
+                <i class="fa-solid fa-users text-3xl text-brand-blue"></i>
+                <h3 class="mt-4 text-sm font-extrabold">Experienced Team</h3>
+                <p class="mt-2 text-xs leading-6 text-brand-grey">
+                  Skilled professionals delivering quality results.
+                </p>
+              </div>
+              <div>
+                <i class="fa-regular fa-clock text-3xl text-brand-blue"></i>
+                <h3 class="mt-4 text-sm font-extrabold">On-Time Delivery</h3>
+                <p class="mt-2 text-xs leading-6 text-brand-grey">
+                  We value time and maintain disciplined project schedules.
+                </p>
+              </div>
+              <div>
+                <i class="fa-regular fa-handshake text-3xl text-brand-blue"></i>
+                <h3 class="mt-4 text-sm font-extrabold">Client Satisfaction</h3>
+                <p class="mt-2 text-xs leading-6 text-brand-grey">
+                  Your satisfaction is central to every relationship.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft reveal"
+          >
+            <div id="testimonialTrack" class="testimonial-track"></div>
+            <div
+              class="flex items-center justify-between border-t border-slate-100 px-6 py-4"
+            >
+              <div id="testimonialDots" class="flex gap-2"></div>
+              <div class="flex gap-2">
+                <button
+                  id="testimonialPrev"
+                  class="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-brand-navy"
+                >
+                  <i class="fa-solid fa-arrow-left text-xs"></i></button
+                ><button
+                  id="testimonialNext"
+                  class="grid h-9 w-9 place-items-center rounded-full bg-brand-navy text-white"
+                >
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        class="bg-gradient-to-r from-brand-navy to-brand-blue py-10 text-white"
+      >
+        <div
+          class="container-site grid gap-8 lg:grid-cols-[1fr_1.2fr_.9fr] lg:items-center"
+        >
+          <div>
+            <div class="flex gap-4">
+              <i class="fa-solid fa-headset mt-1 text-4xl"></i>
+              <div>
+                <h2 class="text-xl font-extrabold">
+                  Ready to Build Your Dream Project?
+                </h2>
+                <p class="mt-2 text-sm leading-6 text-white/80">
+                  Let's bring your vision to life. Contact us today for a free
+                  consultation and quote.
+                </p>
+                <button
+                  data-quote
+                  class="mt-5 rounded-lg bg-white px-5 py-3 text-xs font-extrabold text-brand-navy"
+                >
+                  Get A Free Quote <i class="fa-solid fa-arrow-right ml-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="grid grid-cols-2 gap-6 border-y border-white/20 py-6 lg:border-x lg:border-y-0 lg:px-10"
+          >
+            <div>
+              <h3 class="text-sm font-bold">Quick Links</h3>
+              <div class="mt-3 grid gap-2 text-xs text-white/75">
+                <a href="#about">About Us</a><a href="#services">Services</a
+                ><a href="#projects">Projects</a>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold">Explore</h3>
+              <div class="mt-3 grid gap-2 text-xs text-white/75">
+                <a href="#properties">Properties</a
+                ><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Newsletter</h3>
+            <p class="mt-2 text-xs leading-5 text-white/75">
+              Subscribe to get updates on our latest projects and offers.
+            </p>
+            <form
+              id="newsletterForm"
+              class="mt-4 flex overflow-hidden rounded-lg bg-white"
+            >
+              <input
+                required
+                type="email"
+                class="min-w-0 flex-1 px-4 py-3 text-xs text-brand-ink outline-none"
+                placeholder="Enter your email"
+              /><button
+                class="w-12 bg-slate-100 text-brand-navy"
+                aria-label="Subscribe"
+              >
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#050914] text-white">
+      <div
+        class="container-site grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-4"
+      >
+        <div class="flex gap-3">
+          <img
+            src="https://res.cloudinary.com/deoqw88yb/image/upload/v1778671502/ChatGPT_Image_May_13_2026_12_15_01_PM_sdlbgj.png"
+            alt="October Libra"
+            class="h-14 w-14 rounded-full bg-white object-contain p-1"
+          />
+          <div>
+            <div class="text-lg font-extrabold">October Libra</div>
+            <div class="text-xs text-white/65">
+              Building & Property Co. Ltd.
+            </div>
+            <p class="mt-3 text-xs leading-5 text-white/55">
+              We Don't Just Build Structures, We Build Trust.
+            </p>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold">Contact Us</h3>
+          <div class="mt-4 grid gap-2 text-xs text-white/60">
+            <a href="tel:+2348164364517"
+              ><i class="fa-solid fa-phone mr-2"></i>+234 816 436 4517</a
+            ><a href="mailto:info@octoberlibrabuilding.com"
+              ><i class="fa-regular fa-envelope mr-2"></i
+              >info@octoberlibrabuilding.com</a
+            ><span
+              ><i class="fa-solid fa-location-dot mr-2"></i>134 Akowonjo Road,
+              Egbeda, Lagos, Nigeria.</span
+            >
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold">Our Services</h3>
+          <div class="mt-4 grid gap-2 text-xs text-white/60">
+            <a href="#services">Building Construction</a
+            ><a href="#services">Renovation & Remodeling</a
+            ><a href="#services">Architectural Design</a
+            ><a href="#services">Project Management</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold">Follow Us</h3>
+          <div class="mt-4 flex gap-3">
+            <a
+              class="grid h-9 w-9 place-items-center rounded-full bg-white/10"
+              href="#"
+              ><i class="fa-brands fa-facebook-f"></i></a
+            ><a
+              class="grid h-9 w-9 place-items-center rounded-full bg-white/10"
+              href="#"
+              ><i class="fa-brands fa-instagram"></i></a
+            ><a
+              class="grid h-9 w-9 place-items-center rounded-full bg-white/10"
+              href="#"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="container-site flex flex-col justify-between gap-3 border-t border-white/10 py-5 text-[10px] text-white/45 sm:flex-row"
+      >
+        <span
+          >© 2026 October Libra Building & Property Co. Ltd. All Rights
+          Reserved.</span
+        ><span class="flex gap-5"
+          ><a href="#">Privacy Policy</a
+          ><a href="#">Terms & Conditions</a></span
+        >
+      </div>
+    </footer>
+
+    <button
+      data-quote
+      class="fixed bottom-4 left-4 right-4 z-40 rounded-xl bg-brand-navy px-5 py-4 text-sm font-bold text-white shadow-soft sm:hidden"
+    >
+      Get A Quote
+    </button>
+
+    <div
+      id="quoteModal"
+      class="modal fixed inset-0 z-[80] grid place-items-center bg-brand-dark/75 p-4 backdrop-blur-sm"
+    >
+      <div
+        class="modal-panel max-h-[92vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white shadow-soft"
+      >
+        <div
+          class="flex items-start justify-between border-b border-slate-100 p-6"
+        >
+          <div>
+            <p
+              class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blue"
+            >
+              Project Enquiry
+            </p>
+            <h2 class="mt-2 text-2xl font-extrabold">Request a Free Quote</h2>
+          </div>
+          <button
+            id="closeQuote"
+            class="grid h-10 w-10 place-items-center rounded-full bg-brand-soft text-brand-navy"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form id="quoteForm" class="grid gap-4 p-6 sm:grid-cols-2">
+          <input
+            name="fullName"
+            required
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+            placeholder="Full Name"
+          /><input
+            name="companyName"
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+            placeholder="Company Name"
+          /><input
+            name="phone"
+            required
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+            placeholder="Phone Number"
+          /><input
+            type="email"
+            name="email"
+            required
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+            placeholder="Email Address"
+          />
+          <select
+            name="projectType"
+            required
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+          >
+            <option value="">Project Type</option>
+            <option>Building Construction</option>
+            <option>Renovation</option>
+            <option>Architectural Design</option>
+            <option>Project Management</option>
+            <option>Property Development</option>
+            <option>Other</option></select
+          ><input
+            name="projectLocation"
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+            placeholder="Project Location"
+          /><input
+            name="estimatedBudget"
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+            placeholder="Estimated Budget"
+          /><input
+            type="date"
+            name="preferredStartDate"
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue"
+          />
+          <textarea
+            name="projectDescription"
+            rows="4"
+            class="rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-brand-blue sm:col-span-2"
+            placeholder="Tell us about your project"
+          ></textarea>
+          <div
+            class="sm:col-span-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p id="quoteStatus" class="text-xs text-brand-grey">
+              Your request will be submitted securely to our website API.
+            </p>
+            <button
+              class="arrow-move rounded-lg bg-brand-navy px-6 py-3 text-xs font-bold text-white hover:bg-brand-blue"
+            >
+              Submit Request <i class="fa-solid fa-arrow-right ml-3"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="lightbox"
+      class="lightbox fixed inset-0 z-[90] grid place-items-center bg-black/90 p-4"
+    >
+      <button
+        id="lightboxClose"
+        class="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white"
+      >
+        <i class="fa-solid fa-xmark"></i></button
+      ><button
+        id="lightboxPrev"
+        class="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white"
+      >
+        <i class="fa-solid fa-arrow-left"></i></button
+      ><img
+        id="lightboxImage"
+        class="max-h-[82vh] max-w-[88vw] rounded-xl object-contain"
+        alt="Gallery preview"
+      /><button
+        id="lightboxNext"
+        class="absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white"
+      >
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+      <div
+        id="lightboxCaption"
+        class="absolute bottom-5 left-1/2 -translate-x-1/2 text-center text-sm text-white/80"
+      ></div>
+    </div>
+
+    <script src="assets/gallery/gallery-data.js"></script>
+    <script>
+      const API = {
+        projects: "/api/projects?featured=true",
+        properties: "/api/properties?featured=true",
+        gallery: "/api/gallery",
+        testimonials: "/api/testimonials",
+        statistics: "/api/statistics",
+        quote: "/api/quote-requests",
+        newsletter: "/api/newsletter",
+      };
+      const fallbackProjects = [
+        {
+          name: "Greenfield Residence",
+          location: "Lekki, Lagos",
+          category: "Residential",
+          imageUrl:
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=84",
+        },
+        {
+          name: "Libra Heights",
+          location: "Victoria Island, Lagos",
+          category: "Development",
+          imageUrl:
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=84",
+        },
+        {
+          name: "Silverline Court",
+          location: "Abuja",
+          category: "Residential",
+          imageUrl:
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=84",
+        },
+        {
+          name: "Maplewood Apartments",
+          location: "Ikoyi, Lagos",
+          category: "Residential",
+          imageUrl:
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&q=84",
+        },
+        {
+          name: "Civic Business Hub",
+          location: "Ikeja, Lagos",
+          category: "Commercial",
+          imageUrl:
+            "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=84",
+        },
+      ];
+      const fallbackProperties = [
+        {
+          title: "Modern 4 Bedroom Duplex",
+          location: "Lekki, Lagos",
+          propertyType: "For Sale",
+          price: "₦85,000,000",
+          bedrooms: 4,
+          bathrooms: 5,
+          imageUrl:
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=84",
+        },
+        {
+          title: "Contemporary Family Residence",
+          location: "Ajah, Lagos",
+          propertyType: "New Development",
+          price: "Enquire",
+          bedrooms: 5,
+          bathrooms: 6,
+          imageUrl:
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&q=84",
+        },
+        {
+          title: "Premium Apartment",
+          location: "Ikoyi, Lagos",
+          propertyType: "For Sale",
+          price: "Enquire",
+          bedrooms: 3,
+          bathrooms: 4,
+          imageUrl:
+            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=84",
+        },
+      ];
+      const suppliedGalleryProjects = Array.isArray(
+        window.OCTOBER_LIBRA_PROJECT_GALLERY,
+      )
+        ? window.OCTOBER_LIBRA_PROJECT_GALLERY
+        : [];
+
+      const fallbackGallery = [
+        {
+          title: "Modern Residential Development",
+          category: "projects",
+          imageUrl:
+            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=84",
+        },
+        {
+          title: "Construction Progress",
+          category: "construction",
+          imageUrl:
+            "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=84",
+        },
+        {
+          title: "Completed Luxury Residence",
+          category: "properties",
+          imageUrl:
+            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=84",
+        },
+        {
+          title: "Project Team On Site",
+          category: "team",
+          imageUrl:
+            "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1400&q=84",
+        },
+        {
+          title: "Architectural Delivery",
+          category: "projects",
+          imageUrl:
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=84",
+        },
+      ];
+      const fallbackTestimonials = [
+        {
+          quote:
+            "October Libra Building & Property Co. Ltd. exceeded our expectations. Their professionalism, attention to detail and timely delivery were commendable.",
+          clientName: "Tunde Akanbi",
+          company: "Greenfield Ltd.",
+          position: "Managing Director",
+          rating: 5,
+        },
+      ];
+
+      async function apiGet(url, fallback) {
+        try {
+          const r = await fetch(url, {
+            headers: { Accept: "application/json" },
+          });
+          if (!r.ok) throw new Error();
+          const d = await r.json();
+          const items = Array.isArray(d)
+            ? d
+            : d.data || d.items || d.results || [];
+          return items.length ? items : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      const clampIndex = (i, n) => (i + n) % n;
+
+      let projectIndex = 0,
+        projects = [];
+      async function loadProjects() {
+        projects = await apiGet(API.projects, fallbackProjects);
+        renderProjects();
+      }
+      function renderProjects() {
+        const track = document.getElementById("projectTrack");
+        track.innerHTML = projects
+          .map(
+            (p) =>
+              `<a href="${p.slug ? "/projects/" + p.slug : "#"}" class="project-card rounded-xl bg-white p-3 shadow-sm"><div class="image-zoom h-48 overflow-hidden rounded-lg"><img loading="lazy" class="h-full w-full object-cover" src="${p.featuredImage || p.imageUrl || p.image || fallbackProjects[0].imageUrl}" alt="${p.name || p.projectName || "Project"}"></div><h3 class="mt-3 text-sm font-extrabold">${p.name || p.projectName || "Project"}</h3><p class="mt-1 text-[11px] text-brand-grey">${p.location || ""}</p><span class="mt-2 inline-block text-[9px] font-bold uppercase tracking-wider text-brand-blue">${p.category || ""}</span></a>`,
+          )
+          .join("");
+        renderProjectPosition();
+      }
+      function visibleProjects() {
+        return innerWidth < 768 ? 1 : innerWidth < 1024 ? 2 : 4;
+      }
+      function renderProjectPosition() {
+        const v = visibleProjects(),
+          max = Math.max(0, projects.length - v);
+        projectIndex = Math.min(projectIndex, max);
+        const card = document.querySelector(".project-card");
+        if (card) {
+          const gap = 24;
+          document.getElementById("projectTrack").style.transform =
+            `translateX(-${projectIndex * (card.getBoundingClientRect().width + gap)}px)`;
+        }
+        document.getElementById("projectDots").innerHTML = Array.from(
+          { length: Math.max(1, max + 1) },
+          (_, i) =>
+            `<button class="h-2 w-2 rounded-full ${i === projectIndex ? "bg-brand-navy" : "bg-slate-300"}" data-project-dot="${i}"></button>`,
+        ).join("");
+      }
+      document.getElementById("projectNext").onclick = () => {
+        projectIndex = Math.min(
+          projectIndex + 1,
+          Math.max(0, projects.length - visibleProjects()),
+        );
+        renderProjectPosition();
+      };
+      document.getElementById("projectPrev").onclick = () => {
+        projectIndex = Math.max(0, projectIndex - 1);
+        renderProjectPosition();
+      };
+      document.getElementById("projectDots").onclick = (e) => {
+        const b = e.target.closest("[data-project-dot]");
+        if (b) {
+          projectIndex = +b.dataset.projectDot;
+          renderProjectPosition();
+        }
+      };
+
+      let propertyIndex = 0,
+        properties = [];
+      async function loadProperties() {
+        properties = await apiGet(API.properties, fallbackProperties);
+        document.getElementById("propertyTrack").innerHTML = properties
+          .map(
+            (p) =>
+              `<article class="property-card overflow-hidden rounded-xl border border-slate-100 bg-white"><div class="image-zoom h-56"><img loading="lazy" class="h-full w-full object-cover" src="${p.featuredImage || p.imageUrl || p.image || fallbackProperties[0].imageUrl}" alt="${p.title || "Property"}"></div><div class="p-5"><div class="flex items-start justify-between gap-3"><h3 class="text-sm font-extrabold">${p.title || "Property"}</h3><span class="rounded-full bg-brand-soft px-2 py-1 text-[9px] font-bold text-brand-blue">${p.status || p.propertyType || ""}</span></div><p class="mt-2 text-xs text-brand-grey"><i class="fa-solid fa-location-dot mr-2 text-brand-blue"></i>${p.location || ""}</p><div class="mt-4 flex items-center justify-between"><strong class="text-brand-navy">${p.price || "Enquire"}</strong><span class="text-[10px] text-brand-grey">${p.bedrooms || "-"} Beds · ${p.bathrooms || "-"} Baths</span></div></div></article>`,
+          )
+          .join("");
+        renderPropertyPosition();
+      }
+      function renderPropertyPosition() {
+        const card = document.querySelector(".property-card");
+        if (card) {
+          const visible = innerWidth < 768 ? 1 : innerWidth < 1024 ? 2 : 3;
+          propertyIndex = Math.min(
+            propertyIndex,
+            Math.max(0, properties.length - visible),
+          );
+          document.getElementById("propertyTrack").style.transform =
+            `translateX(-${propertyIndex * (card.getBoundingClientRect().width + 24)}px)`;
+        }
+      }
+      document.getElementById("propertyNext").onclick = () => {
+        propertyIndex = Math.min(propertyIndex + 1, properties.length - 1);
+        renderPropertyPosition();
+      };
+      document.getElementById("propertyPrev").onclick = () => {
+        propertyIndex = Math.max(0, propertyIndex - 1);
+        renderPropertyPosition();
+      };
+
+      let galleryAll = [],
+        gallery = [],
+        galleryIndex = 0,
+        galleryProject = "",
+        galleryCategory = "all";
+
+      function flattenLocalGallery(projects) {
+        return (Array.isArray(projects) ? projects : []).flatMap((project) =>
+          (Array.isArray(project.images) ? project.images : []).map(
+            (image) => ({
+              ...image,
+              projectName: project.name || project.projectName || "Project",
+              projectLocation: project.location || "",
+            }),
+          ),
+        );
+      }
+
+      function normalizeGallery(items) {
+        return (Array.isArray(items) ? items : [])
+          .map((x) => ({
+            title: x.title || x.caption || "Project photo",
+            projectName:
+              x.projectName ||
+              x.project ||
+              x.projectTitle ||
+              x.name ||
+              "Project",
+            projectLocation: x.projectLocation || x.location || "",
+            category: (x.category || "exterior").toLowerCase(),
+            imageUrl: x.imageUrl || x.url || x.image || "",
+            description: x.description || x.caption || "",
+          }))
+          .filter((x) => x.imageUrl);
+      }
+
+      function getGalleryProjectNames() {
+        return [...new Set(galleryAll.map((x) => x.projectName).filter(Boolean))];
+      }
+
+      function buildProjectControls() {
+        const select = document.getElementById("galleryProjectSelect");
+        const filters = document.getElementById("galleryProjectFilters");
+        const names = getGalleryProjectNames();
+
+        // Public gallery rule: only one project can be visible at a time.
+        // If nothing is selected yet, open the first available project.
+        if (!names.includes(galleryProject)) {
+          galleryProject = names[0] || "";
+        }
+
+        if (select) {
+          select.innerHTML = names.length
+            ? names
+                .map(
+                  (name) =>
+                    `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`,
+                )
+                .join("")
+            : '<option value="">No projects available</option>';
+          select.value = galleryProject;
+          select.disabled = !names.length;
+        }
+
+        if (filters) {
+          filters.innerHTML = names
+            .map((name) => {
+              const count = galleryAll.filter((x) => x.projectName === name).length;
+              return `<button type="button" class="gallery-project-filter ${galleryProject === name ? "is-active" : ""}" data-gallery-project="${escapeHtml(name)}">
+                <span>${escapeHtml(name)}</span>
+                <span class="gallery-project-filter-count">${count}</span>
+              </button>`;
+            })
+            .join("");
+        }
+      }
+
+      function setGalleryProject(projectName) {
+        const names = getGalleryProjectNames();
+        galleryProject = names.includes(projectName)
+          ? projectName
+          : names[0] || "";
+        buildProjectControls();
+        applyGalleryFilters();
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      async function loadGallery() {
+        const localItems = normalizeGallery(
+          flattenLocalGallery(suppliedGalleryProjects),
+        );
+
+        // When the gallery API is available it is the source of truth. This is
+        // important for the admin page: deleted or replaced images must not be
+        // reintroduced by the static fallback data. If the API is unavailable,
+        // the bundled gallery data keeps the public page usable.
+        let apiAvailable = false;
+        let remoteItems = [];
+        try {
+          const response = await fetch(API.gallery, {
+            headers: { Accept: "application/json" },
+          });
+          if (!response.ok) throw new Error("Gallery API unavailable");
+          const data = await response.json();
+          const apiItems = Array.isArray(data)
+            ? data
+            : data.data || data.items || data.results || [];
+          remoteItems = normalizeGallery(apiItems);
+          apiAvailable = true;
+        } catch (error) {
+          apiAvailable = false;
+        }
+
+        galleryAll = apiAvailable ? remoteItems : localItems;
+        if (!apiAvailable && !galleryAll.length) {
+          galleryAll = normalizeGallery(fallbackGallery);
+        }
+        buildProjectControls();
+        applyGalleryFilters();
+      }
+
+      function applyGalleryFilters() {
+        gallery = galleryAll.filter((x) => {
+          const projectMatch =
+            Boolean(galleryProject) && x.projectName === galleryProject;
+          const categoryMatch =
+            galleryCategory === "all" || x.category === galleryCategory;
+          return projectMatch && categoryMatch;
+        });
+        galleryIndex = 0;
+        renderGallery();
+        renderGallerySummary();
+      }
+
+      function renderGallerySummary() {
+        const summary = document.getElementById("galleryProjectSummary");
+        const count = document.getElementById("galleryImageCount");
+        if (!summary || !count) return;
+        const categoryText =
+          galleryCategory === "all"
+            ? "photos"
+            : `${escapeHtml(galleryCategory)} photos`;
+        summary.innerHTML = galleryProject
+          ? `Showing ${categoryText} from <strong>${escapeHtml(galleryProject)}</strong>`
+          : "No project selected";
+        count.textContent = `${gallery.length} ${gallery.length === 1 ? "photo" : "photos"}`;
+      }
+
+      function renderGallery() {
+        const groupsContainer = document.getElementById("galleryGroups");
+        if (!groupsContainer) return;
+
+        if (!gallery.length) {
+          groupsContainer.innerHTML = `<div class="gallery-empty">No project images match this selection yet.</div>`;
+          return;
+        }
+
+        const grouped = new Map();
+        gallery.forEach((item, index) => {
+          if (!grouped.has(item.projectName)) grouped.set(item.projectName, []);
+          grouped.get(item.projectName).push({ ...item, galleryIndex: index });
+        });
+
+        groupsContainer.innerHTML = [...grouped.entries()]
+          .map(([projectName, items]) => {
+            const location =
+              items.find((item) => item.projectLocation)?.projectLocation || "";
+            const mosaics = [];
+            for (let i = 0; i < items.length; i += 4) {
+              const group = items.slice(i, i + 4);
+              const cards = group
+                .map(
+                  (g) => `
+                    <button type="button" class="portfolio-card" data-gallery-index="${g.galleryIndex}" aria-label="Open ${escapeHtml(g.title)}">
+                      <img loading="lazy" src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.title)}">
+                      <span class="portfolio-card-content">
+                        <span class="portfolio-category">
+                          <i class="fa-solid ${g.category === "interior" ? "fa-couch" : "fa-house"}"></i>
+                          ${escapeHtml(g.category)}
+                        </span>
+                        <span class="portfolio-meta">
+                          <span>
+                            <span class="portfolio-number">${String(g.galleryIndex + 1).padStart(2, "0")}</span>
+                            <span class="portfolio-project-name">${escapeHtml(g.projectName)}</span>
+                            <span class="portfolio-title block">${escapeHtml(g.title)}</span>
+                            <span class="portfolio-description block">${escapeHtml(g.description)}</span>
+                          </span>
+                          <span class="portfolio-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        </span>
+                      </span>
+                    </button>`,
+                )
+                .join("");
+
+              mosaics.push(`
+                <div class="project-gallery-grid" data-count="${group.length}">
+                  ${cards}
+                </div>`);
+            }
+
+            return `
+              <section class="gallery-project-group" data-project-group="${escapeHtml(projectName)}">
+                <div class="gallery-project-group-header">
+                  <div>
+                    <h3 class="gallery-project-group-title">${escapeHtml(projectName)}</h3>
+                    ${location ? `<p class="gallery-project-group-location"><i class="fa-solid fa-location-dot mr-1.5 text-brand-blue"></i>${escapeHtml(location)}</p>` : ""}
+                  </div>
+                  <span class="gallery-project-group-count">${items.length} ${items.length === 1 ? "photo" : "photos"}</span>
+                </div>
+                <div class="gallery-mosaic-stack">
+                  ${mosaics.join("")}
+                </div>
+              </section>`;
+          })
+          .join("");
+      }
+
+      function moveGallery(d) {
+        if (!gallery.length) return;
+        galleryIndex = clampIndex(galleryIndex + d, gallery.length);
+      }
+
+      document.getElementById("galleryProjectSelect").onchange = (e) => {
+        setGalleryProject(e.target.value);
+      };
+
+      document.getElementById("galleryProjectFilters").onclick = (e) => {
+        const button = e.target.closest("[data-gallery-project]");
+        if (!button) return;
+        setGalleryProject(button.dataset.galleryProject);
+      };
+
+      document.getElementById("galleryFilters").onclick = (e) => {
+        const b = e.target.closest("[data-gallery-filter]");
+        if (!b) return;
+        document
+          .querySelectorAll(".gallery-filter")
+          .forEach((x) => x.classList.toggle("is-active", x === b));
+        galleryCategory = b.dataset.galleryFilter;
+        applyGalleryFilters();
+      };
+
+      document.getElementById("galleryGroups").onclick = (e) => {
+        const b = e.target.closest("[data-gallery-index]");
+        if (!b) return;
+        galleryIndex = +b.dataset.galleryIndex;
+        openLightbox();
+      };
+
+      const lightbox = document.getElementById("lightbox");
+      function openLightbox() {
+        if (!gallery.length) return;
+        const g = gallery[galleryIndex];
+        document.getElementById("lightboxImage").src = g.imageUrl;
+        document.getElementById("lightboxImage").alt = g.title;
+        document.getElementById("lightboxCaption").textContent =
+          `${String(galleryIndex + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")} · ${g.projectName} · ${g.title}`;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("lightboxClose").onclick = closeLightbox;
+      document.getElementById("lightboxPrev").onclick = () => {
+        moveGallery(-1);
+        openLightbox();
+      };
+      document.getElementById("lightboxNext").onclick = () => {
+        moveGallery(1);
+        openLightbox();
+      };
+      lightbox.onclick = (e) => {
+        if (e.target === lightbox) closeLightbox();
+      };
+
+      let testimonials = [],
+        testimonialIndex = 0;
+      async function loadTestimonials() {
+        testimonials = await apiGet(API.testimonials, fallbackTestimonials);
+        renderTestimonials();
+      }
+      function renderTestimonials() {
+        document.getElementById("testimonialTrack").innerHTML = testimonials
+          .map(
+            (t) =>
+              `<article class="testimonial-card p-7"><div class="text-brand-blue">${'<i class="fa-solid fa-star text-xs"></i>'.repeat(Math.max(1, Math.min(5, t.rating || 5)))}</div><i class="fa-solid fa-quote-left mt-6 text-2xl text-brand-blue/20"></i><p class="mt-3 text-sm leading-7 text-brand-grey">${t.quote || t.testimonial || ""}</p><div class="mt-6 flex items-center gap-3">${t.photo ? `<img src="${t.photo}" class="h-10 w-10 rounded-full object-cover" alt="${t.clientName || "Client"}">` : `<span class="grid h-10 w-10 place-items-center rounded-full bg-brand-soft text-brand-navy"><i class="fa-solid fa-user"></i></span>`}<div><strong class="block text-xs">${t.clientName || t.name || "Client"}</strong><span class="text-[10px] text-brand-grey">${[t.position, t.company].filter(Boolean).join(", ") || "Client"}</span></div></div></article>`,
+          )
+          .join("");
+        renderTestimonialPosition();
+      }
+      function renderTestimonialPosition() {
+        document.getElementById("testimonialTrack").style.transform =
+          `translateX(-${testimonialIndex * 100}%)`;
+        document.getElementById("testimonialDots").innerHTML = testimonials
+          .map(
+            (_, i) =>
+              `<button class="h-2 w-2 rounded-full ${i === testimonialIndex ? "bg-brand-navy" : "bg-slate-300"}" data-testimonial-dot="${i}"></button>`,
+          )
+          .join("");
+      }
+      document.getElementById("testimonialNext").onclick = () => {
+        testimonialIndex = clampIndex(
+          testimonialIndex + 1,
+          testimonials.length,
+        );
+        renderTestimonialPosition();
+      };
+      document.getElementById("testimonialPrev").onclick = () => {
+        testimonialIndex = clampIndex(
+          testimonialIndex - 1,
+          testimonials.length,
+        );
+        renderTestimonialPosition();
+      };
+      document.getElementById("testimonialDots").onclick = (e) => {
+        const b = e.target.closest("[data-testimonial-dot]");
+        if (b) {
+          testimonialIndex = +b.dataset.testimonialDot;
+          renderTestimonialPosition();
+        }
+      };
+
+      async function loadStatistics() {
+        const stats = await apiGet(API.statistics, []);
+        const obj = Array.isArray(stats)
+          ? Object.fromEntries(stats.map((s) => [s.key || s.name, s.value]))
+          : stats;
+        document.querySelectorAll(".stat-number").forEach((el) => {
+          const target = Number(obj?.[el.dataset.key] ?? el.dataset.default);
+          animateCounter(
+            el,
+            target,
+            el.dataset.key === "qualityCommitment" ? "%" : "+",
+          );
+        });
+      }
+      function animateCounter(el, target, suffix) {
+        let started = false;
+        const obs = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !started) {
+                started = true;
+                const start = performance.now(),
+                  dur = 1300;
+                function tick(now) {
+                  const p = Math.min(1, (now - start) / dur),
+                    ease = 1 - Math.pow(1 - p, 3);
+                  el.textContent = Math.floor(target * ease) + suffix;
+                  if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+                obs.disconnect();
+              }
+            }),
+          { threshold: 0.4 },
+        );
+        obs.observe(el);
+      }
+
+      const menu = document.getElementById("mobileMenu");
+      document.getElementById("menuBtn").onclick = () =>
+        menu.classList.toggle("open");
+      menu
+        .querySelectorAll("a,button")
+        .forEach((x) =>
+          x.addEventListener("click", () => menu.classList.remove("open")),
+        );
+      const quoteModal = document.getElementById("quoteModal");
+      document.querySelectorAll("[data-quote]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            quoteModal.classList.add("open");
+            document.body.style.overflow = "hidden";
+          }),
+      );
+      document.getElementById("closeQuote").onclick = () => {
+        quoteModal.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+      quoteModal.onclick = (e) => {
+        if (e.target === quoteModal) {
+          quoteModal.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+      };
+      document
+        .getElementById("quoteForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const status = document.getElementById("quoteStatus"),
+            button = e.currentTarget.querySelector("button");
+          const payload = Object.fromEntries(new FormData(e.currentTarget));
+          button.disabled = true;
+          status.textContent = "Submitting your request…";
+          try {
+            const r = await fetch(API.quote, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            if (!r.ok) throw new Error();
+            status.textContent =
+              "Request submitted successfully. Our team will contact you.";
+            status.className = "text-xs text-green-600";
+            e.currentTarget.reset();
+          } catch (err) {
+            status.textContent =
+              "The quote API is not connected yet. Your form is ready to work once /api/quote-requests is enabled.";
+            status.className = "text-xs text-amber-600";
+          } finally {
+            button.disabled = false;
+          }
+        });
+      document
+        .getElementById("newsletterForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = e.currentTarget.querySelector("input").value;
+          try {
+            await fetch(API.newsletter, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email }),
+            });
+          } catch {}
+          e.currentTarget.reset();
+        });
+      document.getElementById("videoBtn").onclick = () =>
+        alert(
+          "Connect this button to the company profile video when the final video URL is available.",
+        );
+      const revealObs = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObs.observe(el));
+      window.addEventListener("resize", () => {
+        renderProjectPosition();
+        renderPropertyPosition();
+        renderGallery();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLightbox();
+          quoteModal.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+        if (lightbox.classList.contains("open") && e.key === "ArrowRight") {
+          moveGallery(1);
+          openLightbox();
+        }
+        if (lightbox.classList.contains("open") && e.key === "ArrowLeft") {
+          moveGallery(-1);
+          openLightbox();
+        }
+      });
+
+      Promise.all([
+        loadProjects(),
+        loadProperties(),
+        loadGallery(),
+        loadTestimonials(),
+        loadStatistics(),
+      ]);
+    </script>
+  </body>
+</html>
